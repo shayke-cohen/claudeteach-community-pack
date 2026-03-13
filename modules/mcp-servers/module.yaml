@@ -1,0 +1,42 @@
+slug: mcp-servers
+title: "MCP Servers — Extending AI Agents with the Model Context Protocol"
+version: 1.0.0
+description: "Understand MCP architecture, configure servers in Claude Desktop and Cursor, and build your own MCP server to give AI agents new tools and data sources."
+category: ai-and-llm
+tags: [mcp, model-context-protocol, ai-agents, tools, claude, cursor, extensibility]
+difficulty: intermediate
+
+xp:
+  read: 12
+  walkthrough: 45
+  exercise: 25
+  quiz: 20
+  quiz-perfect-bonus: 10
+
+time:
+  quick: 5
+  read: 20
+  guided: 55
+
+prerequisites: []
+related: [claude-code, writing-skills, ai-agents]
+
+triggers:
+  - "What is MCP?"
+  - "How do I set up an MCP server?"
+  - "How do I add tools to Claude?"
+  - "What is the Model Context Protocol?"
+  - "How do I build an MCP server?"
+
+visuals:
+  diagrams: [diagram-mermaid, diagram-architecture]
+  quiz-types: [quiz-timed-choice, quiz-matching]
+  playground: javascript
+
+sources:
+  - url: "https://modelcontextprotocol.io/"
+    label: "MCP Official Specification"
+    type: docs
+  - url: "https://github.com/modelcontextprotocol"
+    label: "MCP GitHub Organization"
+    type: docs

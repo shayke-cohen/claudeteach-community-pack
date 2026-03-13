@@ -1,0 +1,42 @@
+slug: claude-code
+title: "Claude Code — AI-Powered Coding from the Terminal"
+version: 1.0.0
+description: "Master Claude Code: install it, use conversation modes, leverage built-in tools, and ship code faster from the command line."
+category: claude-code
+tags: [claude-code, ai, terminal, coding-assistant, anthropic, cli]
+difficulty: beginner
+
+xp:
+  read: 10
+  walkthrough: 35
+  exercise: 20
+  quiz: 15
+  quiz-perfect-bonus: 10
+
+time:
+  quick: 5
+  read: 15
+  guided: 45
+
+prerequisites: []
+related: [ai-pair-programming, hooks, daily-workflow, prompt-engineering]
+
+triggers:
+  - "How do I use Claude Code?"
+  - "What is Claude Code?"
+  - "How do I install Claude Code?"
+  - "How do I use Claude from the terminal?"
+  - "What tools does Claude Code have?"
+
+visuals:
+  diagrams: [diagram-mermaid, diagram-flow]
+  quiz-types: [quiz-timed-choice, quiz-drag-order]
+  playground: bash
+
+sources:
+  - url: "https://docs.anthropic.com/en/docs/claude-code"
+    label: "Claude Code Official Docs"
+    type: docs
+  - url: "https://github.com/anthropics/claude-code"
+    label: "Claude Code GitHub"
+    type: docs

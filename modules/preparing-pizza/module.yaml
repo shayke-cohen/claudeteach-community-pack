@@ -1,0 +1,40 @@
+slug: preparing-pizza
+title: "Preparing Pizza from Scratch — Dough, Sauce, and Technique"
+version: 1.0.0
+description: "Learn to make great pizza at home — from dough science and fermentation to sauce, toppings, and oven techniques across classic styles."
+category: life-skills
+tags: [pizza, cooking, baking, dough, food, life-skills]
+difficulty: beginner
+
+xp:
+  read: 10
+  walkthrough: 30
+  exercise: 20
+  quiz: 15
+  quiz-perfect-bonus: 10
+
+time:
+  quick: 5
+  read: 15
+  guided: 45
+
+prerequisites: []
+related: []
+
+triggers:
+  - "How do I make pizza dough?"
+  - "What temperature should I bake pizza at?"
+  - "How do I make pizza from scratch?"
+  - "What's the difference between Neapolitan and New York pizza?"
+
+visuals:
+  diagrams: [diagram-flow]
+  quiz-types: [quiz-timed-choice, quiz-drag-order]
+
+sources:
+  - url: "https://www.seriouseats.com/the-pizza-lab-complete-guide"
+    label: "Serious Eats — The Pizza Lab"
+    type: article
+  - url: "https://www.stadlermade.com/pizza-dough-calculator/"
+    label: "Pizza Dough Calculator"
+    type: tool

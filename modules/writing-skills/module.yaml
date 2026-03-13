@@ -1,0 +1,42 @@
+slug: writing-skills
+title: "Writing Skills for Claude and Cursor — Extend Your AI Agent"
+version: 1.0.0
+description: "Learn to write SKILL.md files that give Claude Code and Cursor specialized capabilities — from trigger descriptions to structured instructions."
+category: developer-skills
+tags: [skills, cursor, claude-code, ai-agent, extensibility, SKILL.md]
+difficulty: intermediate
+
+xp:
+  read: 12
+  walkthrough: 40
+  exercise: 25
+  quiz: 20
+  quiz-perfect-bonus: 10
+
+time:
+  quick: 5
+  read: 15
+  guided: 50
+
+prerequisites: [claude-code]
+related: [claude-code, prompt-engineering]
+
+triggers:
+  - "How do I write a skill for Cursor?"
+  - "How do I create a SKILL.md?"
+  - "What is a Cursor skill?"
+  - "How do I extend Claude Code with skills?"
+  - "How do skills work in Claude and Cursor?"
+
+visuals:
+  diagrams: [diagram-mermaid, diagram-flow]
+  quiz-types: [quiz-timed-choice, quiz-fill-blank]
+  playground: bash
+
+sources:
+  - url: "https://docs.cursor.com/agent/skills"
+    label: "Cursor Skills Documentation"
+    type: docs
+  - url: "https://docs.anthropic.com/en/docs/claude-code"
+    label: "Claude Code Documentation"
+    type: docs

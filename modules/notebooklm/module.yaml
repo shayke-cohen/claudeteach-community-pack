@@ -1,0 +1,41 @@
+slug: notebooklm
+title: "Google NotebookLM — AI-Powered Research and Learning"
+version: 1.0.0
+description: "Master Google NotebookLM: upload sources, ask grounded questions, generate summaries and study guides, and create Audio Overviews for any topic."
+category: ai-and-llm
+tags: [notebooklm, google, ai, research, study, podcast, learning-tools]
+difficulty: beginner
+
+xp:
+  read: 10
+  walkthrough: 30
+  exercise: 20
+  quiz: 15
+  quiz-perfect-bonus: 10
+
+time:
+  quick: 5
+  read: 15
+  guided: 40
+
+prerequisites: []
+related: [ai-assisted-research, llm-fundamentals]
+
+triggers:
+  - "How do I use NotebookLM?"
+  - "What is Google NotebookLM?"
+  - "How do I create a podcast with AI?"
+  - "How do I summarize documents with AI?"
+  - "How does NotebookLM Audio Overview work?"
+
+visuals:
+  diagrams: [diagram-mermaid, diagram-flow]
+  quiz-types: [quiz-timed-choice, quiz-matching]
+
+sources:
+  - url: "https://notebooklm.google/"
+    label: "Google NotebookLM"
+    type: tool
+  - url: "https://blog.google/technology/ai/notebooklm/"
+    label: "Google Blog — NotebookLM"
+    type: article
