@@ -1,0 +1,181 @@
+games:
+  - type: speed-round
+    title: "MCP Knowledge Sprint"
+    rounds:
+      - question: "What does MCP stand for?"
+        options:
+          - "Model Context Protocol"
+          - "Machine Code Pipeline"
+          - "Multi-Channel Proxy"
+          - "Managed Cloud Platform"
+        answer: 0
+        timeLimit: 15
+      - question: "Which transport does the host typically use to launch MCP servers by default?"
+        options:
+          - "HTTP/SSE over the network"
+          - "stdio (stdin/stdout)"
+          - "WebSocket only"
+          - "gRPC"
+        answer: 1
+        timeLimit: 18
+      - question: "What is the difference between an MCP tool and an MCP resource?"
+        options:
+          - "Tools are read-only; resources perform actions"
+          - "Tools perform actions with parameters; resources provide read-only data"
+          - "Resources require AI; tools don't"
+          - "There is no difference"
+        answer: 1
+        timeLimit: 18
+      - question: "Who launches the MCP server process?"
+        options:
+          - "The AI model"
+          - "The MCP server launches itself"
+          - "The host application (e.g., Claude Desktop)"
+          - "The user manually"
+        answer: 2
+        timeLimit: 16
+      - question: "What does the MCP Inspector let you do?"
+        options:
+          - "Edit your AI prompts"
+          - "Browse and test tools without the AI"
+          - "Install new MCP servers"
+          - "Configure the host application"
+        answer: 1
+        timeLimit: 16
+      - question: "Why is stdio the default transport for MCP servers?"
+        options:
+          - "Faster than HTTP"
+          - "No network exposure; simple and secure for local use"
+          - "Works better with AI models"
+          - "Required by the MCP specification"
+        answer: 1
+        timeLimit: 18
+      - question: "Where do MCP servers run?"
+        options:
+          - "In the cloud only"
+          - "Inside the AI model"
+          - "As separate processes, often locally"
+          - "Only inside Claude Desktop"
+        answer: 2
+        timeLimit: 16
+      - question: "What role does the tool's description field play?"
+        options:
+          - "It is optional and only for documentation"
+          - "The AI reads it to decide which tool matches the user's intent"
+          - "It controls the tool's execution speed"
+          - "It sets the tool's permissions"
+        answer: 1
+        timeLimit: 18
+
+  - type: scenario
+    title: "MCP Server Down"
+    startHealth: 5
+    steps:
+      - id: start
+        situation: "You're in the middle of a coding session. The AI was using your custom MCP server to read files, but now tool calls are timing out. The server seems unresponsive. What do you do first?"
+        choices:
+          - text: "Check the host application's logs (e.g., Claude Desktop or Cursor) for server errors."
+            consequence: "Good first step. Logs often show why the server crashed or stopped responding."
+            health: 1
+            next: check_logs
+          - text: "Restart the entire host application immediately."
+            consequence: "You might lose context. Better to gather info first—unless nothing else works."
+            health: 0
+            next: restart
+          - text: "Assume it's a network issue and wait for it to recover."
+            consequence: "MCP servers often use stdio, not the network. Waiting may not help."
+            health: -1
+            next: check_config
+          - text: "Ignore it and continue without the server."
+            consequence: "You're blocking your workflow. Better to debug—it's usually quick."
+            health: -2
+            next: give_up
+      - id: check_logs
+        situation: "In the logs you see: 'MCP server exited with code 1' and a stack trace mentioning 'ENOENT: no such file or directory'. What does this suggest?"
+        choices:
+          - text: "The server tried to access a file or path that doesn't exist. Check the config and paths."
+            consequence: "Correct. ENOENT means a missing file or directory. Your server's configured path may be wrong."
+            health: 1
+            next: fix_path
+          - text: "The server ran out of memory."
+            consequence: "ENOENT is about missing files, not memory. Re-read the error."
+            health: -1
+            next: check_config
+          - text: "The AI model is broken."
+            consequence: "The error is from the server process, not the model. Focus on server config and code."
+            health: -1
+            next: check_config
+      - id: check_config
+        situation: "You didn't find the right clue yet. The server config uses a command and args. What could be wrong?"
+        choices:
+          - text: "Verify the command path (node, npx) and args point to a valid server script or package."
+            consequence: "Yes. Typos in paths, wrong cwd, or missing node_modules can cause startup failure."
+            health: 1
+            next: verify_transport
+          - text: "Change the transport from stdio to HTTP."
+            consequence: "Changing transport won't fix startup failures. First ensure the server can start at all."
+            health: 0
+            next: verify_transport
+          - text: "Delete the config and start over."
+            consequence: "Too drastic. A small config error can usually be fixed with a targeted edit."
+            health: -1
+            next: verify_transport
+      - id: fix_path
+        situation: "You fixed the path. The server starts now. How do you confirm it's working?"
+        choices:
+          - text: "Use the MCP Inspector to connect and call a tool manually."
+            consequence: "Best practice. The Inspector lets you verify tools without the AI. Quick sanity check."
+            health: 1
+            next: success
+          - text: "Ask the AI a question that should trigger the tool."
+            consequence: "That works too, but the Inspector gives faster, more direct feedback for debugging."
+            health: 0
+            next: success
+          - text: "Restart the host and hope for the best."
+            consequence: "You fixed the path—verify it before moving on. Inspector or a test prompt would confirm."
+            health: -1
+            next: success
+      - id: verify_transport
+        situation: "You've checked config and paths. The server still won't start. What else could cause stdio-based servers to fail?"
+        choices:
+          - text: "Check if another process is blocking stdin/stdout, or if the server has a bug in its initialization."
+            consequence: "Good. Stuck streams or init bugs (e.g., uncaught exception at startup) are common causes."
+            health: 1
+            next: success
+          - text: "The AI model version is incompatible."
+            consequence: "MCP servers talk to the host, not directly to the model. Version issues are usually host/server protocol."
+            health: -1
+            next: success
+          - text: "Your machine is too slow."
+            consequence: "Unlikely. MCP servers are typically lightweight. Focus on logs and config."
+            health: -1
+            next: success
+      - id: restart
+        situation: "You restarted the host. The server comes back. What should you do next?"
+        choices:
+          - text: "Run the MCP Inspector to confirm tools work, then continue your session."
+            consequence: "Sensible. Quick verification prevents another surprise failure."
+            health: 1
+            next: success
+          - text: "Immediately resume your previous task."
+            consequence: "Verifying first would reduce risk of another timeout. But continuing can work too."
+            health: 0
+            next: success
+      - id: give_up
+        situation: "You skipped debugging. The server is still down. Want to try a proper fix?"
+        choices:
+          - text: "Go back and check the logs and config."
+            consequence: "Worth it. Most MCP issues are config or path related and fixable in minutes."
+            health: 0
+            next: start
+          - text: "Accept working without the server for now."
+            consequence: "Your choice. You'll need it eventually—the fix is usually straightforward."
+            health: 0
+            next: end
+      - id: success
+        situation: "You diagnosed the issue—wrong path, config typo, or init bug—and the MCP server is running again. The AI can call your tools. Well done!"
+        choices:
+          - text: "Continue."
+            consequence: "You navigated the MCP server outage successfully. Logs, config, and the Inspector are your friends."
+            health: 0
+            next: end

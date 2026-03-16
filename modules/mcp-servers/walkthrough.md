@@ -1,6 +1,36 @@
 # MCP Servers Walkthrough — Learn by Doing
 
+## Introduction
+
+<!-- hint:video youtube="kQq4VwEB2Mk" -->
+<!-- hint:slides topic="What is MCP and why it matters for AI agents" slides="3" -->
+
+**Overview:** The Model Context Protocol (MCP) lets you extend AI agents like Claude and Cursor with tools and resources. You configure servers, the host launches them, and the AI uses them transparently. This walkthrough covers architecture, configuration, and building your own MCP server.
+
+**What you'll learn:**
+- The three MCP roles: Host, Client, Server
+- Installing and configuring MCP servers in Claude Desktop and Cursor
+- Using the MCP Inspector to debug tools
+- Building a minimal server with tools and resources
+- Security and best practices for MCP servers
+
+**Resources for later:**
+- MCP Official Specification — https://modelcontextprotocol.io/
+- MCP GitHub Organization — https://github.com/modelcontextprotocol
+
+---
+
+## Before We Begin
+
+Have you ever wanted an AI assistant to read your project files, call an API, or access a database? MCP makes that possible by exposing capabilities as tools and resources.
+
+**Diagnostic question:** What capability would you most want to add to your AI assistant? A file browser, a calculator, an API client, or something else? Why?
+
+---
+
 ## Step 1: Understand the Architecture
+
+<!-- hint:diagram mermaid-type="flowchart" topic="MCP architecture: host, client, server" -->
 
 **Task:** Draw (on paper or in a text file) the three MCP roles: Host, Client, Server. Label which role Claude Desktop plays, which role you build, and where tools/resources/prompts live. Use the filesystem server as a concrete example.
 
@@ -69,6 +99,8 @@ npm install @modelcontextprotocol/sdk
 ---
 
 ## Step 6: Connect Your Server to the AI
+
+<!-- hint:terminal -->
 
 **Task:** Add your custom server to the Claude Desktop or Cursor config (pointing `command` to `node` and `args` to your server file). Restart and ask the AI a question that should trigger your custom tool. Does it work?
 

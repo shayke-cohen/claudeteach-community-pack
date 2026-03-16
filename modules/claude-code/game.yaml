@@ -1,0 +1,141 @@
+games:
+  - type: command-sprint
+    title: "Claude Code Command Sprint"
+    challenges:
+      - prompt: "Start Claude Code in project mode from the current directory."
+        answer: "claude -p"
+        alternates: ["claude"]
+        timeLimit: 18
+      - prompt: "Switch Claude Code to plan mode so it proposes changes without editing files."
+        answer: "/plan"
+        alternates: []
+        timeLimit: 15
+      - prompt: "Switch Claude Code to code mode so it can edit files and run tools."
+        answer: "/code"
+        alternates: ["/edit"]
+        timeLimit: 18
+      - prompt: "Compress the conversation history when context is filling up."
+        answer: "/compact"
+        alternates: []
+        timeLimit: 16
+      - prompt: "Clear the conversation and start a fresh session."
+        answer: "/clear"
+        alternates: ["/reset", "/new"]
+        timeLimit: 18
+      - prompt: "Run Claude Code with the Opus model."
+        answer: "claude --model opus"
+        alternates: ["claude -m opus"]
+        timeLimit: 20
+      - prompt: "Diagnose and verify your Claude Code installation and settings."
+        answer: "/doctor"
+        alternates: []
+        timeLimit: 15
+      - prompt: "Create a CLAUDE.md file at project root to persist rules across sessions."
+        answer: "touch CLAUDE.md"
+        alternates: ["echo '' > CLAUDE.md", "printf '' > CLAUDE.md"]
+        timeLimit: 22
+
+  - type: scenario
+    title: "The Runaway Agent"
+    startHealth: 5
+    steps:
+      - id: start
+        situation: "Claude Code is making rapid edits across several files. You didn't expect this—you asked a simple question and it started rewriting code. The changes are scrolling by quickly. What do you do first?"
+        choices:
+          - text: "Press Escape to interrupt the agent immediately."
+            consequence: "Good instinct. Stopping the agent prevents more unwanted changes."
+            health: 1
+            next: interrupted
+          - text: "Let it finish, then review the diffs afterward."
+            consequence: "Risky. More changes accumulate before you can assess them."
+            health: -1
+            next: too_late
+          - text: "Type /stop or /clear in the chat to halt it."
+            consequence: "Those commands clear chat; Escape interrupts active tool execution."
+            health: -1
+            next: wrong_cmd
+      - id: interrupted
+        situation: "You've stopped the agent. Some files are already modified. You're not sure which changes are good and which are wrong. What next?"
+        choices:
+          - text: "Review the diffs with git diff, decide what to keep, then git checkout for unwanted files."
+            consequence: "Correct. You assess before acting and selectively revert."
+            health: 1
+            next: success
+          - text: "Run git checkout . to undo everything."
+            consequence: "Nuclear option. You lose any good changes too."
+            health: -1
+            next: all_gone
+          - text: "Ask Claude to undo its changes."
+            consequence: "Claude might help, but you should verify yourself—don't trust blindly."
+            health: 0
+            next: ask_undo
+      - id: too_late
+        situation: "The agent finished. Dozens of files changed. Tests are failing. You're overwhelmed. What do you do?"
+        choices:
+          - text: "Run git status and git diff to see scope, then revert specific files or the whole working tree."
+            consequence: "Sensible. Assess first, then revert strategically."
+            health: 0
+            next: success
+          - text: "Commit everything and hope you can fix it later."
+            consequence: "Bad habit. You're committing untested, possibly broken code."
+            health: -2
+            next: bad_choice
+          - text: "Use git stash to save changes, then review in smaller chunks."
+            consequence: "Stash helps you pause and review. Good recovery tactic."
+            health: 1
+            next: success
+      - id: wrong_cmd
+        situation: "The agent kept running. More files changed. You now know Escape is the right way to interrupt. What do you do?"
+        choices:
+          - text: "Press Escape now, then assess and revert unwanted changes."
+            consequence: "You correct the mistake. Escape halts active execution."
+            health: 0
+            next: interrupted
+          - text: "Close the terminal window to kill the process."
+            consequence: "Brute force works but loses context. Escape is cleaner."
+            health: -1
+            next: interrupted
+      - id: ask_undo
+        situation: "You asked Claude to undo. It ran git checkout on some files. How do you verify you're in a good state?"
+        choices:
+          - text: "Run git status, git diff, and the test suite to verify."
+            consequence: "Right. Always verify; don't assume Claude did everything correctly."
+            health: 1
+            next: success
+          - text: "Trust Claude and move on."
+            consequence: "Risky. Human verification catches mistakes."
+            health: -1
+            next: bad_choice
+      - id: all_gone
+        situation: "You reverted everything. The good changes are gone too. You'll have to redo the work. What could you have done differently from the start?"
+        choices:
+          - text: "Use /plan mode first—get a plan, review it, then switch to /code to implement."
+            consequence: "Exactly. Plan mode prevents runaway implementation."
+            health: 1
+            next: success
+          - text: "Be more specific in the prompt to limit scope."
+            consequence: "Also valid. Narrow prompts reduce unexpected changes."
+            health: 0
+            next: success
+          - text: "Start over and hope it goes better."
+            consequence: "Learning moment. Plan mode and clear prompts help."
+            health: 0
+            next: end
+      - id: success
+        situation: "You've regained control. The codebase is in a known good state. You've learned to interrupt early, review diffs, and use plan mode when appropriate."
+        choices:
+          - text: "Continue with a clearer workflow."
+            consequence: "You've navigated the runaway agent successfully."
+            health: 0
+            next: end
+      - id: bad_choice
+        situation: "That choice led to tech debt or lost work. Runaway agents happen when scope isn't clear. Plan mode and Escape are your friends."
+        choices:
+          - text: "Start fresh with plan mode and clearer prompts."
+            consequence: "Every session is a chance to practice better habits."
+            health: 0
+            next: start
+          - text: "Accept the outcome and move on."
+            consequence: "Sometimes we learn the hard way."
+            health: 0
+            next: end

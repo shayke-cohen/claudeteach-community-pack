@@ -1,5 +1,35 @@
 # Preparing Pizza Walkthrough — Learn by Doing
 
+## Introduction
+
+<!-- hint:slides topic="The science of great pizza dough" slides="3" -->
+
+**Overview:** Great homemade pizza starts with understanding dough—baker's percentages, gluten development, fermentation—then sauce, shaping, and high-heat baking. This walkthrough takes you from flour and water to a finished pie, with science behind each step.
+
+**What you'll learn:**
+- Baker's percentages and dough calculation
+- Mixing, kneading, and the windowpane test
+- Room-temperature vs cold fermentation
+- Shaping dough balls and final proof
+- No-cook sauce and topping restraint
+- Stretching, launching, and baking techniques
+
+**Resources for later:**
+- [Serious Eats — The Pizza Lab](https://www.seriouseats.com/the-pizza-lab-complete-guide) — deep dives on dough science
+- [Pizza Dough Calculator](https://www.stadlermade.com/pizza-dough-calculator/) — scale recipes easily
+
+---
+
+## Before We Begin
+
+Pizza at home rewards patience and technique. A few fundamentals—hydration, fermentation, heat—make the difference between soggy and crispy.
+
+**Diagnostic question:** Have you ever tried making pizza dough, or eaten homemade pizza that disappointed? What do you think went wrong—too thick, too doughy, toppings sliding off?
+
+**Checkpoint:** You can name at least one pizza-making challenge you want to solve.
+
+---
+
 ## Step 1: Calculate Your Dough
 
 **Task:** You want to make two 12-inch pizzas. Using baker's percentages (flour 100%, water 65%, salt 2.5%, yeast 0.5%), calculate the exact gram amounts starting from 500g of flour.
@@ -27,6 +57,8 @@
 **Question:** Pizza shops ferment their dough for 2-3 days. Why? What flavors develop during long fermentation that you don't get in 2 hours?
 
 **Checkpoint:** The user understands that longer fermentation produces more complex flavor (organic acids, alcohols) and better digestibility. Short fermentation gives a more neutral, bready taste.
+
+<!-- hint:diagram mermaid-type="flowchart" topic="Pizza making process: dough, proof, sauce, assemble, bake" -->
 
 ---
 

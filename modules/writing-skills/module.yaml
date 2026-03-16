@@ -12,6 +12,8 @@ xp:
   exercise: 25
   quiz: 20
   quiz-perfect-bonus: 10
+  game: 25
+  game-perfect-bonus: 15
 
 time:
   quick: 5
@@ -32,6 +34,9 @@ visuals:
   diagrams: [diagram-mermaid, diagram-flow]
   quiz-types: [quiz-timed-choice, quiz-fill-blank]
   playground: bash
+  game-types: [speed-round, scenario]
+  web-embeds: true
+  slides: true
 
 sources:
   - url: "https://docs.cursor.com/agent/skills"

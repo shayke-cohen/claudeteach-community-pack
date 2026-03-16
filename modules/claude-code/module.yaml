@@ -12,6 +12,8 @@ xp:
   exercise: 20
   quiz: 15
   quiz-perfect-bonus: 10
+  game: 25
+  game-perfect-bonus: 15
 
 time:
   quick: 5
@@ -31,6 +33,9 @@ triggers:
 visuals:
   diagrams: [diagram-mermaid, diagram-flow]
   quiz-types: [quiz-timed-choice, quiz-drag-order]
+  game-types: [command-sprint, scenario]
+  web-embeds: true
+  slides: true
   playground: bash
 
 sources:

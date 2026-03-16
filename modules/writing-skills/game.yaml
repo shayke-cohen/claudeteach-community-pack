@@ -1,0 +1,151 @@
+games:
+  - type: speed-round
+    title: "Skill Anatomy Sprint"
+    rounds:
+      - question: "Where do Cursor skills live?"
+        options:
+          - ".cursor/skills/<name>/SKILL.md"
+          - ".cursor/rules/<name>.mdc"
+          - "package.json skills field"
+          - ".vscode/skills.json"
+        answer: 0
+        timeLimit: 18
+      - question: "What field in skill frontmatter primarily triggers the agent to use the skill?"
+        options:
+          - "name"
+          - "description"
+          - "version"
+          - "tags"
+        answer: 1
+        timeLimit: 16
+      - question: "Where do Claude Code skills live?"
+        options:
+          - ".cursor/skills/<name>/SKILL.md"
+          - ".claude/skills/<name>/SKILL.md"
+          - "claude.config.json"
+          - ".anthropic/skills/"
+        answer: 1
+        timeLimit: 18
+      - question: "Why is a vague description like 'Helps with code' a bad trigger?"
+        options:
+          - "It's too long"
+          - "It matches too many requests (false triggers) or too few"
+          - "Claude doesn't support it"
+          - "It must be in JSON format"
+        answer: 1
+        timeLimit: 20
+      - question: "What is the minimum structure a skill body should have?"
+        options:
+          - "A single paragraph of prose"
+          - "Numbered steps with tool guidance (Read, Write, Edit, etc.)"
+          - "Only code examples"
+          - "A YAML frontmatter block"
+        answer: 1
+        timeLimit: 18
+      - question: "How do you test whether your skill triggers correctly?"
+        options:
+          - "Run unit tests on the skill file"
+          - "Save to the correct directory, start a new session, and prompt with trigger-worthy phrasing"
+          - "Check the agent's config file"
+          - "Use the skill validator CLI"
+        answer: 1
+        timeLimit: 22
+      - question: "What does a 'guard rail' in a skill typically specify?"
+        options:
+          - "Which files the agent can edit"
+          - "A 'never do this' rule or constraint"
+          - "The maximum token limit"
+          - "The model temperature setting"
+        answer: 1
+        timeLimit: 18
+      - question: "When do project-scoped skills (in .cursor/skills/ inside a repo) take precedence over global skills?"
+        options:
+          - "Never; global always wins"
+          - "When the agent is working in that project's directory"
+          - "Only when explicitly enabled in settings"
+          - "When the project skill has a higher version number"
+        answer: 1
+        timeLimit: 22
+
+  - type: scenario
+    title: "The Skill That Won't Trigger"
+    startHealth: 5
+    steps:
+      - id: start
+        situation: "You wrote a skill to help with 'creating React components with tests.' You saved it to the right place and restarted. But the agent never uses it—it just generates components without following your skill. What do you check first?"
+        choices:
+          - text: "Read the skill's description. Does it match how users phrase their requests?"
+            consequence: "Right. The description is the trigger. If it's vague or mismatched, the agent won't know when to use it."
+            health: 1
+            next: description_check
+          - text: "Check if you're in the correct project directory."
+            consequence: "Directory matters for project skills, but trigger matching is usually the first culprit."
+            health: 0
+            next: path_check
+          - text: "Add more steps to the skill body."
+            consequence: "More steps don't fix triggering. The agent has to *choose* the skill first."
+            health: -1
+            next: wrong_fix
+          - text: "Restart the entire IDE."
+            consequence: "A fresh session can help, but you'd want to diagnose the root cause first."
+            health: -1
+            next: restart_path
+      - id: description_check
+        situation: "Your description says 'Helps create React components.' You realize users often say 'add a new component' or 'scaffold a component with tests.' What's the fix?"
+        choices:
+          - text: "Rewrite the description with action-oriented trigger phrases users actually use."
+            consequence: "Correct. Match the language users type: 'create component,' 'scaffold component with tests,' etc."
+            health: 1
+            next: success
+          - text: "Add more keywords to the skill body."
+            consequence: "The body isn't used for matching—the description is. Body is for instructions."
+            health: -1
+            next: wrong_fix
+          - text: "Duplicate the skill with different descriptions."
+            consequence: "One well-written description is better than multiple overlapping ones."
+            health: -2
+            next: wrong_fix
+      - id: path_check
+        situation: "You saved the skill to ~/.cursor/skills/react-component/SKILL.md. The agent still doesn't use it. User says 'create a LoginForm component.' What could be wrong?"
+        choices:
+          - text: "The path might be correct but the description lacks trigger words like 'create' or 'component'."
+            consequence: "Good thinking. Path + description both matter. Verify both."
+            health: 1
+            next: success
+          - text: "Move the skill to .claude/skills/ instead."
+            consequence: "Cursor uses .cursor/skills. Mixing paths won't help."
+            health: -1
+            next: wrong_fix
+          - text: "The skill file might be in the wrong location (e.g., .cursor/rules/ instead of .cursor/skills/)."
+            consequence: "Yes. Skills live in skills/<name>/SKILL.md, not rules. Rules are different."
+            health: 1
+            next: success
+      - id: wrong_fix
+        situation: "You've been trying fixes that don't address the trigger. The agent matches skills by description and path. Vague or misaligned descriptions, wrong directories, or stale sessions can all cause misses."
+        choices:
+          - text: "Go back: verify path, sharpen description, test with a fresh session."
+            consequence: "Wise. Systematic debugging beats random fixes."
+            health: 0
+            next: start
+          - text: "Give up and write the instructions manually each time."
+            consequence: "Skills exist to avoid that. One more pass at the description usually works."
+            health: -2
+            next: end
+      - id: restart_path
+        situation: "You restarted. Sometimes a new session does help—the agent reloads skills. But if the description still doesn't match how users ask, it won't trigger."
+        choices:
+          - text: "After restart, try a prompt that exactly mirrors the trigger words in the description."
+            consequence: "Good. If it triggers now, the description was close but your test prompt was off. If not, refine the description."
+            health: 0
+            next: success
+          - text: "Assume the skill is broken and delete it."
+            consequence: "Don't give up. Description tuning usually solves it."
+            health: -1
+            next: wrong_fix
+      - id: success
+        situation: "You've identified the issue: description mismatch, wrong path, or stale session. You've fixed it and the skill now triggers when users ask correctly. Well done!"
+        choices:
+          - text: "Continue working."
+            consequence: "Your skill is now part of your workflow."
+            health: 0
+            next: end

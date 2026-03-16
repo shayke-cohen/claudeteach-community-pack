@@ -1,0 +1,68 @@
+games:
+  - type: speed-round
+    title: "NotebookLM Knowledge Sprint"
+    rounds:
+      - question: "What is the maximum number of sources NotebookLM supports per notebook?"
+        options:
+          - "50"
+          - "10"
+          - "100"
+          - "25"
+        answer: 0
+        timeLimit: 18
+      - question: "Which types of sources can you add to a NotebookLM notebook?"
+        options:
+          - "PDFs, URLs, and YouTube videos only"
+          - "Only text documents"
+          - "PDFs, URLs, YouTube, Google Docs, and web pages"
+          - "Only PDF files"
+        answer: 2
+        timeLimit: 20
+      - question: "What do the numbered citations in NotebookLM responses indicate?"
+        options:
+          - "The order of importance of the claims"
+          - "Specific passages in your sources that back each claim"
+          - "References to external websites"
+          - "Word count of the response"
+        answer: 1
+        timeLimit: 18
+      - question: "What is an Audio Overview in NotebookLM?"
+        options:
+          - "A text summary of your sources"
+          - "An AI-hosted podcast-style conversation generated from your sources"
+          - "A transcription of uploaded audio files"
+          - "Background music for studying"
+        answer: 1
+        timeLimit: 18
+      - question: "How does NotebookLM differ from a general chatbot when answering questions?"
+        options:
+          - "It answers faster"
+          - "It grounds every answer in your uploaded sources, reducing hallucination"
+          - "It supports more languages"
+          - "It has a nicer interface"
+        answer: 1
+        timeLimit: 20
+      - question: "What can you add to steer an Audio Overview's focus before generating?"
+        options:
+          - "Nothing—it auto-generates"
+          - "A focus instruction (e.g., 'Explain for beginners' or 'Focus on practical applications')"
+          - "Preferred voice speed only"
+          - "Music genre"
+        answer: 1
+        timeLimit: 18
+      - question: "Which output can NotebookLM generate from your sources?"
+        options:
+          - "Study guides, FAQs, and briefings only"
+          - "Study guides, FAQs, briefings, and Audio Overviews"
+          - "Only summaries"
+          - "Code and spreadsheets"
+        answer: 1
+        timeLimit: 18
+      - question: "Why is cross-source synthesis in NotebookLM different from a keyword search?"
+        options:
+          - "Keyword search is faster"
+          - "NotebookLM finds conceptual connections across documents, not just keyword matches"
+          - "Keyword search supports more file types"
+          - "There is no difference"
+        answer: 1
+        timeLimit: 20

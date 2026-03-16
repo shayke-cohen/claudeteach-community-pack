@@ -1,6 +1,38 @@
 # Claude Code Walkthrough — Learn by Doing
 
+## Introduction
+
+<!-- hint:video youtube="pPsRx4BQKHY" -->
+<!-- hint:slides topic="What is Claude Code and why use it" slides="3" -->
+
+**Overview:** Claude Code is Anthropic's AI-powered coding assistant that runs in your terminal. You launch it from inside a project directory, and it reads files, searches code, edits code, and runs commands—all through a conversational interface. This walkthrough teaches you to install it, use plan vs. code modes, and ship code faster from the command line.
+
+**What you'll learn:**
+- Install and launch Claude Code from your project
+- Use plan mode to review approaches before implementing
+- Use CLAUDE.md for persistent project rules
+- Run commands through Claude and verify output
+- Complete a full plan-implement-test-commit cycle
+
+**Resources for later:**
+- Claude Code Official Docs — https://docs.anthropic.com/en/docs/claude-code
+- Claude Code GitHub — https://github.com/anthropics/claude-code
+
+---
+
+## Before We Begin
+
+Claude Code works best when launched from inside a project directory—it uses the current folder as the workspace root and reads files relative to that.
+
+**Diagnostic question:** What do you expect an AI coding assistant to be able to do in your terminal? What would make you trust it with edits to your codebase?
+
+**Checkpoint:** You can articulate what you hope to get from an AI coding assistant and what guardrails would matter.
+
+---
+
 ## Step 1: Install and Launch
+
+<!-- hint:terminal -->
 
 **Task:** Install Claude Code globally with npm and launch it inside any project directory. Observe the startup message — what information does Claude display?
 
@@ -12,6 +44,8 @@
 
 ## Step 2: Ask Claude About Your Code
 
+<!-- hint:terminal -->
+
 **Task:** Without making any changes, ask Claude a question about your codebase. For example: "What does this project do?" or "How is the code organized?" Watch which tools Claude uses in its response.
 
 **Question:** Claude read several files to answer your question. How did it decide which files to look at? What would happen if you asked from an empty directory?
@@ -21,6 +55,8 @@
 ---
 
 ## Step 3: Make Your First Edit
+
+<!-- hint:terminal -->
 
 **Task:** Ask Claude to make a small, safe change — for example, "Add a comment at the top of README.md explaining the project." Watch the tool calls: which tool does Claude use to write the file?
 
@@ -32,6 +68,8 @@
 
 ## Step 4: Try Plan Mode
 
+<!-- hint:diagram mermaid-type="flowchart" topic="Claude Code mode switching: default → /plan (review) → /code (implement)" -->
+
 **Task:** Type `/plan` to switch to plan mode. Now ask Claude: "How would you add a /health endpoint to this API?" Claude will propose a plan without touching any files.
 
 **Question:** Why would you use plan mode before code mode? What risks does it help you avoid?
@@ -41,6 +79,8 @@
 ---
 
 ## Step 5: Use CLAUDE.md
+
+<!-- hint:terminal -->
 
 **Task:** Create a `CLAUDE.md` file at the root of your project with at least two rules (e.g., "Use ES modules, not CommonJS" and "Write tests for every new function"). Then start a new Claude session and ask it to add a utility function. Does it follow your rules?
 

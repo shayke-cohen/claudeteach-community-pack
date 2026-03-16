@@ -1,6 +1,6 @@
 name: community-essentials
-version: 1.0.0
-author: ClaudeTeach Community
+version: 1.1.0
+author: Socrates Community
 description: "A diverse collection of learning modules — from AI coding tools to pizza making."
 modules:
   - claude-code

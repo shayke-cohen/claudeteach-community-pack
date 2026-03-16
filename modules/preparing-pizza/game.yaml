@@ -1,0 +1,133 @@
+games:
+  - type: speed-round
+    title: "Pizza Knowledge Sprint"
+    rounds:
+      - question: "What hydration percentage typically produces a soft, open-crumb dough that's harder to handle?"
+        options:
+          - "55%"
+          - "65%"
+          - "70%"
+          - "75%"
+        answer: 2
+        timeLimit: 18
+      - question: "Why should you dissolve salt in water before adding yeast to dough?"
+        options:
+          - "To make the water warmer"
+          - "Salt directly on yeast can kill or inhibit it"
+          - "To improve flavor distribution"
+          - "It doesn't matter"
+        answer: 1
+        timeLimit: 18
+      - question: "What does the windowpane test tell you about dough?"
+        options:
+          - "The dough is ready to bake"
+          - "Gluten has formed a strong network that stretches without tearing"
+          - "The yeast is still active"
+          - "The water content is correct"
+        answer: 1
+        timeLimit: 18
+      - question: "Why do pizza shops typically ferment dough for 2-3 days?"
+        options:
+          - "To save time on pizza night"
+          - "Longer fermentation produces more complex flavor and better digestibility"
+          - "To make the dough easier to stretch"
+          - "Refrigeration kills bad bacteria"
+        answer: 1
+        timeLimit: 20
+      - question: "Why is raw (no-cook) tomato sauce preferred for pizza over cooked pasta sauce?"
+        options:
+          - "It's faster to make"
+          - "The oven's intense heat concentrates flavor in minutes; pre-cooking would dull it"
+          - "Raw tomatoes have more vitamins"
+          - "Pasta sauce has too much garlic"
+        answer: 1
+        timeLimit: 20
+      - question: "At what temperature should you bake pizza in a home oven?"
+        options:
+          - "350°F (175°C)"
+          - "Your oven's maximum temperature"
+          - "425°F (218°C)"
+          - "375°F (190°C)"
+        answer: 1
+        timeLimit: 18
+      - question: "What happens when you overload a pizza with too many toppings?"
+        options:
+          - "It bakes faster"
+          - "Steam is trapped, the crust won't crisp, and flavors dilute"
+          - "The cheese melts better"
+          - "Nothing—more is always better"
+        answer: 1
+        timeLimit: 18
+      - question: "What is baker's percentage based on?"
+        options:
+          - "Total weight of all ingredients"
+          - "Flour at 100%; other ingredients expressed as % of flour weight"
+          - "Water weight only"
+          - "Volume in cups"
+        answer: 1
+        timeLimit: 18
+
+  - type: scenario
+    title: "Pizza Night Disaster"
+    startHealth: 5
+    steps:
+      - id: start
+        situation: "You mixed your dough 2 hours ago. It was supposed to double, but it barely budged. Friends arrive in an hour. What do you do?"
+        choices:
+          - text: "Put the bowl in a warm spot (on top of the oven, near a radiator) and wait 30 more minutes. Yeast works faster when warm."
+            consequence: "Good call. Cold dough slows fermentation. A warm spot can salvage a sluggish rise."
+            health: 1
+            next: oven_issue
+          - text: "Add more yeast and re-knead."
+            consequence: "Adding yeast to already-mixed dough won't distribute well. You might get uneven fermentation—and you're losing time."
+            health: -1
+            next: oven_issue
+          - text: "Give up and order takeout."
+            consequence: "No learning tonight. Pizza disasters are fixable if you diagnose the cause."
+            health: -2
+            next: oven_issue
+      - id: oven_issue
+        situation: "The dough finally rose. You preheated the oven, but when you check with a thermometer, it reads 400°F—your oven's max is supposed to be 550°F. The stone is in. What now?"
+        choices:
+          - text: "Bake anyway. A bit lower temp just means a few extra minutes. Watch it closely."
+            consequence: "Pragmatic. Lower temp = longer bake. You might get a slightly denser crust, but it'll work."
+            health: 1
+            next: sauce_issue
+          - text: "Wait another 30 minutes for the oven to 'really' heat up."
+            consequence: "If the thermostat says 400°F, more time won't help. Home ovens often underperform. Bake with what you have."
+            health: -1
+            next: sauce_issue
+          - text: "Cancel the pizza and make grilled cheese instead."
+            consequence: "Overreaction. 400°F is workable—you're not aiming for Neapolitan blisters at home."
+            health: -2
+            next: sauce_issue
+      - id: sauce_issue
+        situation: "You opened a can of tomatoes and crushed them—but the sauce is watery. It'll make the dough soggy. What do you do?"
+        choices:
+          - text: "Drain the tomatoes in a strainer, reserve the liquid, use the thicker pulp. Add a pinch of salt."
+            consequence: "Smart. Removing excess liquid gives you better sauce control. A little restraint with sauce = crispier crust."
+            health: 1
+            next: launch_issue
+          - text: "Use it as-is and hope for the best."
+            consequence: "Wet sauce = soggy middle. You'll learn the hard way."
+            health: -1
+            next: launch_issue
+          - text: "Cook the sauce on the stovetop for 20 minutes to reduce it."
+            consequence: "Pre-cooking pizza sauce dulls the fresh tomato flavor. The oven does the work—drain instead of cook."
+            health: -2
+            next: launch_issue
+      - id: launch_issue
+        situation: "You stretched the dough, topped it, and tried to launch it onto the stone. It stuck to the peel and folded in half. Half the toppings are on the stone, the rest on the peel. Salvage mode."
+        choices:
+          - text: "Scrape what you can onto the stone, reshape best you can, add stray toppings. It'll be ugly but edible."
+            consequence: "Recovery mode. Ugly pizza still tastes good. Next time: more semolina on the peel and a quick shuffle before launching."
+            health: 1
+            next: end
+          - text: "Throw it away and start over with new dough."
+            consequence: "No dough ready—you'd need an hour. Salvaging is the only option."
+            health: -2
+            next: end
+          - text: "Blame the peel and order a new one before trying again."
+            consequence: "The peel isn't the problem—technique and enough flour/semolina are. Fix the process, not the gear."
+            health: -1
+            next: end

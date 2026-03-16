@@ -1,5 +1,35 @@
 # NotebookLM Walkthrough — Learn by Doing
 
+## Introduction
+
+<!-- hint:slides topic="What is NotebookLM and how it uses grounded AI" slides="3" -->
+
+**Overview:** Google NotebookLM is an AI-powered research and learning tool that grounds every answer in *your* sources. You upload documents, URLs, and videos; ask questions; and get responses backed by numbered citations. It can also generate study guides and Audio Overviews—AI-hosted podcasts from your materials.
+
+**What you'll learn:**
+- How to create a notebook and upload sources (PDFs, URLs, YouTube)
+- Asking grounded questions and tracing citations
+- Cross-source synthesis across multiple documents
+- Generating study guides, FAQs, and briefings
+- Creating and customizing Audio Overviews
+- Saving notes and building a research workspace
+
+**Resources for later:**
+- [Google NotebookLM](https://notebooklm.google/) — the tool itself
+- [Google Blog — NotebookLM](https://blog.google/technology/ai/notebooklm/) — product updates and tips
+
+---
+
+## Before We Begin
+
+NotebookLM answers from your sources only—unlike a general chatbot, it won't invent facts. Every claim links back to a specific passage.
+
+**Diagnostic question:** Have you ever used an AI chatbot and wondered whether its answer was accurate or made up? What would change if every answer came with a clickable citation to the source?
+
+**Checkpoint:** You can articulate why grounding matters—reducing hallucination and building trust.
+
+---
+
 ## Step 1: Create Your First Notebook
 
 **Task:** Go to [notebooklm.google](https://notebooklm.google/), sign in, and create a new notebook. Upload one source — pick something you're currently reading or studying (a PDF, a blog post URL, or a YouTube video).
@@ -27,6 +57,8 @@
 **Question:** NotebookLM synthesized across multiple documents. How is this different from searching Google? What can it find that a keyword search would miss?
 
 **Checkpoint:** The user sees cross-source synthesis. They understand NotebookLM finds conceptual connections (not just keyword matches) across heterogeneous document types.
+
+<!-- hint:diagram mermaid-type="flowchart" topic="NotebookLM workflow: sources, grounding, outputs" -->
 
 ---
 

@@ -12,6 +12,8 @@ xp:
   exercise: 20
   quiz: 15
   quiz-perfect-bonus: 10
+  game: 25
+  game-perfect-bonus: 15
 
 time:
   quick: 5
@@ -30,6 +32,8 @@ triggers:
 visuals:
   diagrams: [diagram-flow]
   quiz-types: [quiz-timed-choice, quiz-drag-order]
+  game-types: [speed-round, scenario]
+  slides: true
 
 sources:
   - url: "https://www.seriouseats.com/the-pizza-lab-complete-guide"
