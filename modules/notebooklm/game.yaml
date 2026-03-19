@@ -66,3 +66,19 @@ games:
           - "There is no difference"
         answer: 1
         timeLimit: 20
+      - question: "What is the approximate maximum word count per source in NotebookLM?"
+        options:
+          - "50,000 words"
+          - "100,000 words"
+          - "500,000 words"
+          - "1,000,000 words"
+        answer: 2
+        timeLimit: 18
+      - question: "What type of output does NotebookLM generate when you request a Study Guide?"
+        options:
+          - "A podcast only"
+          - "Key concepts, definitions, and review questions from your sources"
+          - "A timeline of events only"
+          - "Raw source text with highlights"
+        answer: 1
+        timeLimit: 18

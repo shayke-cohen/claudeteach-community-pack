@@ -32,10 +32,11 @@ triggers:
 
 visuals:
   diagrams: [diagram-mermaid, diagram-flow]
-  quiz-types: [quiz-timed-choice, quiz-drag-order]
+  quiz-types: [quiz-timed-choice, quiz-drag-order, quiz-matching]
   game-types: [command-sprint, scenario]
   web-embeds: true
   slides: true
+  form-types: [self-assessment]
   playground: bash
 
 sources:

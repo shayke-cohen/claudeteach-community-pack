@@ -62,6 +62,8 @@ D) Claude enters plan mode with that prompt
 
 ## Question 6
 
+<!-- VISUAL: drag-order -->
+
 You ask Claude to rename a function used in 12 files. What is the correct tool sequence?
 
 A) Write all 12 files from scratch
@@ -71,3 +73,16 @@ D) Read each file one by one, then Write each one back
 
 <!-- ANSWER: B -->
 <!-- EXPLANATION: Claude uses Search (grep/glob) to find all references to the function, then Edit to make targeted replacements in each file. Writing files from scratch (A) is risky and loses formatting. Shell sed (C) is fragile for code refactoring. Reading then writing (D) is inefficient and risks overwriting. -->
+
+## Question 7
+
+<!-- VISUAL: matching -->
+
+Match each Claude Code mode with its capabilities:
+
+A) Code mode — 1) Read files, write files, run commands
+B) Plan mode — 2) Read files only, propose changes
+C) Ask mode — 3) Read files only, answer questions
+
+<!-- ANSWER: A1,B2,C3 -->
+<!-- EXPLANATION: Code mode has full access (read, write, shell). Plan mode can read files but only proposes changes without modifying anything. Ask mode is read-only Q&A. -->

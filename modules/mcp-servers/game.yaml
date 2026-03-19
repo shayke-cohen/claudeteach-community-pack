@@ -66,6 +66,22 @@ games:
           - "It sets the tool's permissions"
         answer: 1
         timeLimit: 18
+      - question: "Which transport enables remote MCP servers over the network?"
+        options:
+          - "stdio only"
+          - "SSE (Server-Sent Events over HTTP)"
+          - "gRPC"
+          - "WebSocket"
+        answer: 1
+        timeLimit: 16
+      - question: "What config key do you use to pass API keys to an MCP server?"
+        options:
+          - "secrets"
+          - "env"
+          - "credentials"
+          - "tokens"
+        answer: 1
+        timeLimit: 16
 
   - type: scenario
     title: "MCP Server Down"

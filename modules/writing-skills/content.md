@@ -1,10 +1,23 @@
 # Writing Skills for Claude and Cursor — Extend Your AI Agent
 
+<!-- hint:slides topic="Writing SKILL.md files: frontmatter, trigger descriptions, structured instructions, Cursor vs Claude Code" slides="4" -->
+
 ## What Are Skills?
 
 Skills are markdown files (`SKILL.md`) that teach an AI agent how to perform a specialized task. When a user's request matches a skill's description, the agent reads the skill file and follows its instructions. Skills turn a general-purpose AI into a domain expert.
 
 Think of a skill as a recipe card for the AI: it says when to activate, what tools to use, and how to structure the work.
+
+### How Skills Activate
+
+```mermaid
+flowchart LR
+  A[User Query] --> B{Trigger Match?}
+  B -->|Yes| C[Skill Loaded]
+  B -->|No| D[Agent uses default behavior]
+  C --> E[Agent Follows Instructions]
+  E --> F[Output]
+```
 
 ## Where Skills Live
 

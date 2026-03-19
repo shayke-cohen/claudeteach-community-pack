@@ -1,5 +1,7 @@
 # Google NotebookLM — AI-Powered Research and Learning
 
+<!-- hint:slides topic="Google NotebookLM: source-grounded AI research, Audio Overviews, study materials" slides="4" -->
+
 ## What is NotebookLM?
 
 NotebookLM is a free AI research tool from Google that lets you upload your own sources — PDFs, websites, YouTube videos, Google Docs, text files — and then ask questions, generate summaries, and create study materials grounded entirely in those sources. Unlike general chatbots, NotebookLM doesn't make things up from its training data; it answers strictly from the documents you provide.
@@ -14,6 +16,18 @@ The headline feature is **Audio Overview**: NotebookLM generates a natural-sound
 4. Upload your sources
 
 Each notebook is a self-contained research environment. You can have multiple notebooks for different projects.
+
+## Sources → NotebookLM → Outputs
+
+```mermaid
+flowchart TD
+    Sources["Sources\n(PDF, URL, YouTube,\nGoogle Docs, Text)"]
+    Sources --> NotebookLM["NotebookLM\n(Grounded AI)"]
+    NotebookLM --> Grounded["Grounded Answers\nwith Citations"]
+    NotebookLM --> Study["Study Guide"]
+    NotebookLM --> Audio["Audio Overview\n(Podcast-style)"]
+    NotebookLM --> Notes["Notes &\nBriefings"]
+```
 
 ## Uploading Sources
 

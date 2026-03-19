@@ -63,3 +63,15 @@
 4. Test:   "run tests and fix failures"
 5. Commit: "commit with a descriptive message"
 ```
+
+## Decision Tree: Which Mode Should I Use?
+
+```
+Need to make changes?
+├── Yes → Is it a big task?
+│   ├── Yes → /plan first, review, then /code
+│   └── No → /code directly
+└── No → Do you want a structured analysis?
+    ├── Yes → /plan
+    └── No → Just ask (default mode)
+```

@@ -1,5 +1,7 @@
 # Claude Code — AI-Powered Coding from the Terminal
 
+<!-- hint:slides topic="Claude Code: terminal-based AI coding assistant, conversation modes, CLAUDE.md, built-in tools, git integration" slides="5" -->
+
 ## What is Claude Code?
 
 Claude Code is an agentic coding tool from Anthropic that lives in your terminal. You give it a task in plain English, and it reads your codebase, edits files, runs commands, and iterates — all while you stay in control. Think of it as a senior engineer pair that never gets tired.
@@ -30,6 +32,16 @@ claude
 ### The Conversation Loop
 
 Claude Code runs an interactive REPL. You type a message, Claude thinks, uses tools, and responds. The conversation persists so Claude remembers prior context.
+
+```mermaid
+flowchart LR
+    You[You] -->|prompt| Claude[Claude Code]
+    Claude -->|Read| FS[File System]
+    Claude -->|Edit| FS
+    Claude -->|Shell| Term[Terminal]
+    Claude -->|Search| FS
+    Claude -->|response| You
+```
 
 ```
 You: "Add input validation to the signup form"

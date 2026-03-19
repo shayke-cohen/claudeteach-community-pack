@@ -2,6 +2,7 @@
 
 ## Introduction
 
+<!-- hint:video youtube="tm94DULupNc" -->
 <!-- hint:slides topic="What are AI agent skills and why write them" slides="3" -->
 
 **Overview:** Skills extend AI agents (Claude Code and Cursor) with specialized capabilities. A skill is a SKILL.md file with a trigger description and structured instructions. Writing effective skills lets you codify repeatable workflows—from code generation patterns to debugging procedures—so the agent knows exactly when and how to help.
@@ -21,11 +22,13 @@
 
 ## Before We Begin
 
-**Diagnostic Question:** Have you ever given an AI agent the same instructions twice and gotten different results? What do you think makes instructions "sticky" or reusable? What would help the agent know *when* to apply them without you repeating yourself?
+**Question:** Have you ever given an AI agent the same instructions twice and gotten different results? What do you think makes instructions "sticky" or reusable? What would help the agent know *when* to apply them without you repeating yourself?
 
 ---
 
 ## Step 1: Explore Existing Skills
+
+**Embed:** https://docs.cursor.com/agent/skills
 
 <!-- hint:terminal -->
 
@@ -38,6 +41,8 @@
 ---
 
 ## Step 2: Write Your First Skill — Frontmatter
+
+<!-- hint:card type="concept" title="The description field is the trigger — it determines when your skill activates" -->
 
 <!-- hint:terminal -->
 
@@ -99,6 +104,8 @@
 
 ## Step 7: Create a Project-Scoped Skill
 
+<!-- hint:buttons type="single" prompt="Where will this skill live?" options="Project .cursor/skills/,Global ~/.cursor/skills/,Claude Code .claude/skills/" -->
+
 <!-- hint:terminal -->
 
 **Task:** Create a second skill, but this time save it to `.cursor/skills/<name>/SKILL.md` (or `.claude/skills/`) inside a specific project. This skill should be relevant only to that project (e.g., "run this project's specific deploy script").
@@ -106,3 +113,5 @@
 **Question:** When would you use a global skill vs. a project skill? What happens if both exist with overlapping descriptions?
 
 **Checkpoint:** The user understands global vs. project scope. Global for universal workflows, project for repo-specific conventions. Project skills take precedence in that repo.
+
+<!-- hint:celebrate -->

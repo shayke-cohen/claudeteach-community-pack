@@ -1,0 +1,291 @@
+title: "Google NotebookLM — AI-Powered Research and Learning"
+deckId: "notebooklm"
+mood: professional
+theme: botanical
+slides:
+  - title: "Welcome to NotebookLM"
+    step: intro
+    layout: hero
+    accent: "#d4a574"
+    background: gradient
+    blocks:
+      - type: markdown
+        content: |
+          # Google NotebookLM — AI-Powered Research and Learning
+          Master AI research grounded in *your* sources. Ask questions, generate study guides, and create Audio Overviews.
+      - type: video
+        url: "https://youtube.com/embed/n_uSamfNsGI"
+        title: "Intro to Google NotebookLM"
+      - type: list
+        style: cards
+        items:
+          - icon: "📚"
+            title: "Upload Sources"
+            description: "PDFs, URLs, YouTube videos, Google Docs"
+          - icon: "❓"
+            title: "Grounded Questions"
+            description: "Answers with numbered citations to your sources"
+          - icon: "📝"
+            title: "Study Materials"
+            description: "Study guides, FAQs, and briefings on demand"
+          - icon: "🎧"
+            title: "Audio Overviews"
+            description: "AI-hosted podcasts from your materials"
+
+  - title: "Your Lesson Roadmap"
+    step: intro
+    accent: "#58a6ff"
+    blocks:
+      - type: list
+        style: numbered
+        items:
+          - icon: "📓"
+            title: "Create your first notebook"
+            description: "Upload one source and explore"
+          - icon: "🔗"
+            title: "Ask grounded questions"
+            description: "Trace citations back to the source"
+          - icon: "🔀"
+            title: "Add and compare sources"
+            description: "Cross-document synthesis"
+          - icon: "📖"
+            title: "Generate study materials"
+            description: "Guides, FAQs, and briefings"
+          - icon: "🎙️"
+            title: "Create an Audio Overview"
+            description: "Podcast-style conversation"
+          - icon: "📌"
+            title: "Organize with notes"
+            description: "Build a research workspace"
+          - icon: "✨"
+            title: "Apply to a real project"
+            description: "Put it all together"
+      - type: markdown
+        content: |
+          ## What You'll Do
+          Seven steps from your first notebook to real-world application.
+      - type: callout
+        style: tip
+        title: "Prerequisites"
+        content: "A Google account. That's it. NotebookLM is free at notebooklm.google."
+
+  - title: "What Is NotebookLM?"
+    step: intro
+    accent: "#a371f7"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart TD
+            Sources["Sources\n(PDF, URL, YouTube,\nGoogle Docs, Text)"]
+            Sources --> NotebookLM["NotebookLM\n(Grounded AI)"]
+            NotebookLM --> Grounded["Grounded Answers\nwith Citations"]
+            NotebookLM --> Study["Study Guide"]
+            NotebookLM --> Audio["Audio Overview\n(Podcast-style)"]
+            NotebookLM --> Notes["Notes &\nBriefings"]
+      - type: markdown
+        content: |
+          ## Source-Grounded AI
+          NotebookLM answers only from documents you upload. Unlike general chatbots, it won't invent facts — every claim links back to a specific passage.
+      - type: callout
+        style: concept
+        title: "Why Grounding Matters"
+        content: "Reduces hallucination. Builds trust. Every answer is verifiable against your sources."
+
+  - title: "Before We Begin"
+    step: before
+    accent: "#58a6ff"
+    blocks:
+      - type: quiz
+        question: "What is the main advantage of grounded AI over a general chatbot?"
+        options:
+          - label: "It's faster at generating text"
+            value: "faster"
+          - label: "Every claim links to a specific source you can verify"
+            value: "citations"
+          - label: "It can answer any question"
+            value: "any"
+          - label: "It requires no setup"
+            value: "setup"
+        answer: "citations"
+        explanation: "Grounded AI cites your uploads. You can click a footnote and read the exact passage — reducing hallucination and building trust."
+      - type: markdown
+        content: |
+          ## The Key Difference
+          NotebookLM answers from your sources only. It won't make things up from general knowledge.
+
+  - title: "Step 1: Create Your First Notebook"
+    step: 1
+    accent: "#3fb950"
+    blocks:
+      - type: embed
+        url: "https://notebooklm.google/"
+        title: "Google NotebookLM"
+      - type: markdown
+        content: |
+          ## Get Started
+          Sign in at notebooklm.google and create a new notebook. Upload one source — a PDF, blog URL, or YouTube video.
+      - type: callout
+        style: tip
+        title: "Auto-Generated Summary"
+        content: "NotebookLM generates a summary when you upload. Notice how it surfaces what it considers main points — you can refine with questions."
+
+  - title: "Source Types Flow"
+    step: 1
+    accent: "#a371f7"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            PDF["PDF"] --> Upload["Upload"]
+            Docs["Google Docs"] --> Upload
+            URL["Web URLs"] --> Upload
+            YouTube["YouTube"] --> Upload
+            Text["Plain Text"] --> Upload
+            Upload --> Notebook["Notebook"]
+      - type: quiz
+        question: "Which source type syncs in real time from Google Drive?"
+        options:
+          - label: "PDF uploads"
+            value: "pdf"
+          - label: "Google Docs (linked from Drive)"
+            value: "docs"
+          - label: "Pasted text"
+            value: "text"
+          - label: "YouTube URLs"
+            value: "youtube"
+        answer: "docs"
+        explanation: "Google Docs linked from Drive stay in sync. Edit the doc and NotebookLM sees the updates."
+
+  - title: "Step 2: Ask Grounded Questions"
+    step: 2
+    accent: "#3fb950"
+    blocks:
+      - type: video
+        url: "https://youtube.com/embed/QxbmQs3b_DE"
+        title: "NotebookLM Tutorial: From Zero to Hero"
+      - type: markdown
+        content: |
+          ## Trace Every Citation
+          Ask factual and analytical questions. Notice the numbered citations in each response — click them to highlight the exact passage.
+      - type: callout
+        style: concept
+        title: "Grounding: All Answers Cite Your Sources"
+        content: "NotebookLM won't answer from general knowledge. Every claim is backed by a specific passage in your uploads."
+
+  - title: "Step 3: Add and Compare Sources"
+    step: 3
+    accent: "#58a6ff"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            S1["Source 1"] --> LM["NotebookLM"]
+            S2["Source 2"] --> LM
+            S3["Source 3"] --> LM
+            LM --> Synthesis["Cross-Source\nSynthesis"]
+      - type: markdown
+        content: |
+          ## Cross-Source Synthesis
+          Add 2–3 more sources on the same topic. Ask: "What themes appear across all my sources?" NotebookLM finds conceptual connections, not just keyword matches.
+      - type: callout
+        style: tip
+        title: "Different Formats Work Together"
+        content: "Mix PDFs, URLs, and YouTube videos. Heterogeneous sources create richer context for synthesis."
+
+  - title: "Step 4: Generate Study Materials"
+    step: 4
+    accent: "#d29922"
+    blocks:
+      - type: list
+        style: cards
+        items:
+          - icon: "📖"
+            title: "Study Guide"
+            description: "Key concepts, definitions, review questions"
+          - icon: "❓"
+            title: "FAQ"
+            description: "Common questions and answers"
+          - icon: "📋"
+            title: "Briefing"
+            description: "Executive summary for sharing"
+      - type: markdown
+        content: |
+          ## Study Guide, FAQ, Briefing
+          Click the study guide option or ask NotebookLM to generate one. The quality reflects your sources — add better sources rather than editing the output.
+
+  - title: "Step 5: Create an Audio Overview"
+    step: 5
+    accent: "#a371f7"
+    blocks:
+      - type: video
+        url: "https://youtube.com/embed/SE753Tm913s"
+        title: "Join and interact with NotebookLM Audio Overviews"
+      - type: mermaid
+        content: |
+          flowchart LR
+            Sources["Your Sources"] --> Process["AI Processing"]
+            Process --> Script["Conversation Script"]
+            Script --> Audio["Audio Overview"]
+            Audio --> Listen["Listen / Download"]
+      - type: markdown
+        content: |
+          ## Podcast From Your Sources
+          Two AI hosts discuss your materials in a natural conversation. Add a focus instruction to steer the emphasis (e.g., "Explain for beginners").
+
+  - title: "Step 6: Organize with Notes"
+    step: 6
+    accent: "#3fb950"
+    blocks:
+      - type: callout
+        style: concept
+        title: "Notes vs. Copy-Paste"
+        content: "Notes stay in context with your sources. You're building a curated view, not just copying text into a doc."
+      - type: markdown
+        content: |
+          ## Build a Research Workspace
+          Save useful AI responses as notes. Ask follow-ups and save those too. Your notebook becomes an evolving research document.
+
+  - title: "Step 7: Apply to a Real Project"
+    step: 7
+    accent: "#d4a574"
+    blocks:
+      - type: callout
+        style: tip
+        title: "Where NotebookLM Saves Time"
+        content: "Speed of synthesis and cross-referencing. The trade-off: you may lose nuance that comes from deep reading — use NotebookLM to orient, then dive into key sources."
+      - type: markdown
+        content: |
+          ## Put It All Together
+          Create a notebook for a work project, course, or research interest. Upload real sources, ask real questions, and generate at least one study material plus an Audio Overview.
+
+  - title: "Congratulations!"
+    step: 7
+    layout: hero
+    accent: "#d4a574"
+    background: gradient
+    blocks:
+      - type: list
+        style: checklist
+        items:
+          - title: "Create notebooks and upload sources"
+            checked: true
+            description: "PDFs, URLs, YouTube, Google Docs"
+          - title: "Ask grounded questions"
+            checked: true
+            description: "Trace citations, verify claims"
+          - title: "Add multiple sources"
+            checked: true
+            description: "Cross-document synthesis"
+          - title: "Generate study materials"
+            checked: true
+            description: "Guides, FAQs, briefings"
+          - title: "Create Audio Overviews"
+            checked: true
+            description: "Podcast-style summaries"
+          - title: "Organize with notes"
+            checked: true
+            description: "Build a research workspace"
+      - type: callout
+        style: tip
+        title: "Next Steps"
+        content: "Explore the ai-assisted-research module for broader research workflows. Try Perplexity or Elicit for different grounding approaches."

@@ -24,13 +24,16 @@
 
 Have you ever wanted an AI assistant to read your project files, call an API, or access a database? MCP makes that possible by exposing capabilities as tools and resources.
 
-**Diagnostic question:** What capability would you most want to add to your AI assistant? A file browser, a calculator, an API client, or something else? Why?
+**Question:** What capability would you most want to add to your AI assistant? A file browser, a calculator, an API client, or something else? Why?
 
 ---
 
 ## Step 1: Understand the Architecture
 
+**Embed:** https://modelcontextprotocol.io/
+
 <!-- hint:diagram mermaid-type="flowchart" topic="MCP architecture: host, client, server" -->
+<!-- hint:card topic="MCP roles: Host, Client, Server" -->
 
 **Task:** Draw (on paper or in a text file) the three MCP roles: Host, Client, Server. Label which role Claude Desktop plays, which role you build, and where tools/resources/prompts live. Use the filesystem server as a concrete example.
 
@@ -41,6 +44,8 @@ Have you ever wanted an AI assistant to read your project files, call an API, or
 ---
 
 ## Step 2: Install and Configure a Server
+
+<!-- hint:buttons topic="Config options: command, args, env" -->
 
 **Task:** Install the official filesystem MCP server. Add it to your Claude Desktop (or Cursor) configuration pointing at a specific directory. Restart the application and verify the server appears.
 
@@ -121,6 +126,8 @@ npm install @modelcontextprotocol/sdk
 ---
 
 ## Step 8: Security and Best Practices
+
+<!-- hint:celebrate -->
 
 **Task:** Review your server's code. List every side effect it can perform (file reads, writes, network calls, env var access). Then add one safety measure: restrict a file path, validate an input, or add an error handler that returns a clear message instead of crashing.
 

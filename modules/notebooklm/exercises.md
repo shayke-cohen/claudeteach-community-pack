@@ -67,3 +67,21 @@
 1. Meeting notes + agenda + project docs make a good combination
 2. Ask: "What action items from the last meeting are still open?"
 3. The briefing document is shareable — consider actually sending it to colleagues
+
+---
+
+## Exercise 5: Research Deep Dive with Audio Overview
+
+**Task:** Choose a topic you're curious about (e.g., a technology, a historical event, a business trend). Upload 4-6 diverse sources (mix PDFs, URLs, and at least one YouTube video). Ask synthesis questions, then generate both a Study Guide and an Audio Overview. Compare: which format helped you understand the topic better, and why?
+
+**Validation:**
+- [ ] 4-6 sources from at least 2 different formats (e.g., PDF + URL + YouTube)
+- [ ] At least 3 synthesis questions asked with cited responses
+- [ ] Study Guide generated and reviewed
+- [ ] Audio Overview generated with a focus instruction (e.g., "Explain for a beginner")
+- [ ] Written reflection comparing the Study Guide vs Audio Overview for your learning style
+
+**Hints:**
+1. Use a focus instruction on the Audio Overview to match your goal (e.g., "Focus on controversy and debate" vs "Focus on practical takeaways")
+2. Listen to at least 3 minutes of the Audio Overview before judging
+3. Consider when you'd use each format: Study Guide for exam cramming, Audio for commute review

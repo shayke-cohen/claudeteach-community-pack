@@ -1,0 +1,303 @@
+slug: claude-code
+title: "Claude Code — AI-Powered Coding from the Terminal"
+
+objectives:
+  - "Install and launch Claude Code from any project"
+  - "Understand the difference between Code, Plan, and Ask modes"
+  - "Create and use CLAUDE.md for persistent project rules"
+  - "Perform multi-file edits and refactoring"
+  - "Complete a full plan-implement-test-commit workflow"
+
+sections:
+  - title: "Getting Started"
+    scenes: [welcome, before-begin, install-concept, terminal-install]
+
+  - title: "Exploring Your Codebase"
+    scenes: [tool-flow-concept, terminal-ask, edit-vs-write-concept, terminal-first-edit]
+
+  - title: "Plan Mode and CLAUDE.md"
+    scenes: [modes-concept, terminal-plan, claude-md-concept, terminal-claude-md]
+
+  - title: "Shell, Refactoring, and Full Cycle"
+    scenes: [shell-concept, terminal-refactor, full-cycle-concept, terminal-full-cycle]
+
+  - title: "Review and Practice"
+    scenes: [quiz-claude-code, exercise-claude-md, game-sprint, recap]
+
+scenes:
+  - id: welcome
+    type: intro
+    slides: [1, 2]
+    chat:
+      greeting: |
+        Welcome to Claude Code — Anthropic's AI coding assistant that runs in your terminal.
+        You'll install it, use plan vs. code modes, and ship code faster from the command line.
+        Ready to get started?
+    transition: reply
+
+  - id: before-begin
+    type: concept
+    slides: [3]
+    chat:
+      question: |
+        What do you expect an AI coding assistant to be able to do in your terminal?
+        What guardrails would make you trust it with edits to your codebase?
+      checkpoint: |
+        Articulates what they hope to get from an AI coding assistant and what guardrails
+        would matter (e.g., permission before running commands, review before commits).
+      sources: ["content.md#what-is-claude-code"]
+    transition: checkpoint
+
+  - id: install-concept
+    type: concept
+    slides: [4]
+    chat:
+      question: |
+        Before we run anything — why does Claude Code need to be launched from inside
+        a project directory rather than from your home folder?
+      checkpoint: |
+        Understands Claude uses the current directory as the workspace root — it reads
+        and edits files relative to where you launch it.
+      sources: ["content.md#installation"]
+    transition: checkpoint
+
+  - id: terminal-install
+    type: terminal
+    slides: [4, 5]
+    terminal:
+      task: "Install Claude Code globally with npm and launch it inside any project directory. Observe the startup message — what information does Claude display?"
+      setup: []
+      validations:
+        - pattern: "npm install.*claude|@anthropic-ai/claude-code"
+          label: "Claude Code installed"
+        - pattern: "claude|Welcome|Ready"
+          label: "Claude launched and startup observed"
+      hints:
+        - "Run npm install -g @anthropic-ai/claude-code"
+        - "Set ANTHROPIC_API_KEY before launching if needed"
+        - "cd into a project folder, then run claude"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: tool-flow-concept
+    type: concept
+    slides: [6]
+    chat:
+      question: |
+        You type a message; Claude reads files and responds. How did Claude decide
+        which files to look at? What would happen if you asked from an empty directory?
+      checkpoint: |
+        Understands Claude explores the file system to build context. An empty directory
+        gives it nothing to work with.
+      sources: ["content.md#the-conversation-loop", "content.md#built-in-tools"]
+    transition: checkpoint
+
+  - id: terminal-ask
+    type: terminal
+    slides: [7]
+    terminal:
+      task: "Without making any changes, ask Claude a question about your codebase. For example: 'What does this project do?' or 'How is the code organized?' Watch which tools Claude uses."
+      setup: []
+      validations:
+        - pattern: "What does|How is|explain|describe"
+          label: "Asked a question about the codebase"
+        - pattern: "Read|Search|read_file|codebase_search"
+          label: "Observed tool usage in response"
+      hints:
+        - "Ask something like 'What does this project do?'"
+        - "Watch the tool calls in Claude's response"
+        - "From an empty directory, Claude would have nothing to work with"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: edit-vs-write-concept
+    type: concept
+    slides: [8]
+    chat:
+      question: |
+        Claude used the Edit tool for a small change, not Write. What's the difference?
+        When would Claude use Write instead of Edit?
+      checkpoint: |
+        Understands Edit does targeted replacements (safer for existing files), while Write
+        overwrites the entire file (used for new files or full rewrites).
+      sources: ["content.md#built-in-tools"]
+    transition: checkpoint
+
+  - id: terminal-first-edit
+    type: terminal
+    slides: [9]
+    terminal:
+      task: "Ask Claude to make a small, safe change — for example, 'Add a comment at the top of README.md explaining the project.' Watch which tool Claude uses."
+      setup: []
+      validations:
+        - pattern: "Add.*comment|Add.*README|edit|Edit"
+          label: "Requested an edit"
+        - pattern: "README|readme"
+          label: "Targeted README.md"
+      hints:
+        - "Be specific: which file, what change"
+        - "Watch for the Edit tool in Claude's response"
+        - "Edit does targeted replacements; Write would overwrite"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: modes-concept
+    type: concept
+    slides: [10, 11]
+    chat:
+      question: |
+        Why would you use plan mode before code mode? What risks does it help you avoid?
+      checkpoint: |
+        Understands plan mode is for reviewing an approach before committing to changes —
+        it prevents wasted effort on the wrong architecture.
+      sources: ["content.md#conversation-modes"]
+    transition: checkpoint
+
+  - id: terminal-plan
+    type: terminal
+    slides: [11]
+    terminal:
+      task: "Type /plan to switch to plan mode. Ask Claude: 'How would you add a /health endpoint to this API?' Claude will propose a plan without touching any files."
+      setup: []
+      validations:
+        - pattern: "/plan|plan mode"
+          label: "Switched to plan mode"
+        - pattern: "health|endpoint|plan"
+          label: "Received a plan without file changes"
+      hints:
+        - "Type /plan right after launching or mid-conversation"
+        - "Ask about adding a feature — Claude proposes without editing"
+        - "Plan mode is read-only: no Write or Edit tools"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: claude-md-concept
+    type: concept
+    slides: [12]
+    chat:
+      question: |
+        How is CLAUDE.md different from typing instructions in every conversation?
+        Where else can you put a CLAUDE.md?
+      checkpoint: |
+        Understands CLAUDE.md persists across sessions. Knows about ~/.claude/CLAUDE.md
+        for global rules.
+      sources: ["content.md#memory-and-claude-md"]
+    transition: checkpoint
+
+  - id: terminal-claude-md
+    type: terminal
+    slides: [13]
+    terminal:
+      task: "Create a CLAUDE.md file at the root with at least two rules (e.g., 'Use ES modules' and 'Write tests for every new function'). Start a new Claude session and ask it to add a utility function. Does it follow your rules?"
+      setup: []
+      validations:
+        - pattern: "CLAUDE\\.md|claude\\.md"
+          label: "Created CLAUDE.md"
+        - pattern: "ES modules|tests|convention"
+          label: "Added rules and verified Claude follows them"
+      hints:
+        - "Create CLAUDE.md in the project root"
+        - "Add 2+ rules, then start a fresh Claude session"
+        - "Ask Claude to add a utility — does it follow your rules?"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: shell-concept
+    type: concept
+    slides: [14]
+    chat:
+      question: |
+        Claude ran shell commands on your machine. What guardrails exist?
+        Can Claude run destructive commands like rm -rf /?
+      checkpoint: |
+        Understands Claude asks for permission before running commands (unless auto-approved),
+        and they can review each command before it executes.
+      sources: ["content.md#working-with-git"]
+    transition: checkpoint
+
+  - id: terminal-refactor
+    type: terminal
+    slides: [15, 16]
+    terminal:
+      task: "Ask Claude to perform a change that spans multiple files — for example, 'Rename the getData function to fetchData everywhere it's used.' Count how many files Claude touches."
+      setup: []
+      validations:
+        - pattern: "rename|Rename|refactor|multi.?file"
+          label: "Requested multi-file refactoring"
+        - pattern: "Search|Edit|read_file"
+          label: "Observed Search then Edit tool sequence"
+      hints:
+        - "Pick a function that exists in your codebase"
+        - "Watch how Claude uses Search to find references"
+        - "Run tests after refactoring to catch missed references"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: full-cycle-concept
+    type: concept
+    slides: [17]
+    chat:
+      question: |
+        You've seen the full development cycle — plan, implement, test, commit. Which parts
+        would you trust Claude with next time, and which would you want to review more carefully?
+      checkpoint: |
+        Can articulate where human review adds the most value (architecture decisions,
+        edge cases, security).
+      sources: ["content.md#best-practices", "content.md#effective-usage-tips"]
+    transition: checkpoint
+
+  - id: terminal-full-cycle
+    type: terminal
+    slides: [17]
+    terminal:
+      task: "Give Claude a real task from your backlog. Start in plan mode, review the plan, switch to code mode, let Claude implement it, then ask Claude to run tests and commit the result."
+      setup: []
+      validations:
+        - pattern: "/plan|plan mode"
+          label: "Started in plan mode"
+        - pattern: "/code|code mode"
+          label: "Switched to code mode to implement"
+        - pattern: "git commit|test|run"
+          label: "Ran tests and committed"
+      hints:
+        - "Start with /plan and get a written plan"
+        - "Switch to /code when ready to implement"
+        - "Ask Claude to run tests and commit with a descriptive message"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: quiz-claude-code
+    type: quiz
+    questions: [1, 2, 3, 4, 5, 6, 7]
+    transition: completion
+
+  - id: exercise-claude-md
+    type: exercise
+    ref: "exercises.md#exercise-1"
+    slides: [12]
+    chat:
+      mode: coaching
+    transition: completion
+    optional: true
+
+  - id: game-sprint
+    type: game
+    ref: "game.yaml#command-sprint"
+    transition: completion
+    optional: true
+
+  - id: recap
+    type: recap
+    slides: [18]
+    chat:
+      summary: true
+      resources: ["resources.md"]
+      quickRef: "quick-ref.md"
+    transition: end

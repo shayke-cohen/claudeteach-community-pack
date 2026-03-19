@@ -2,6 +2,7 @@
 
 ## Introduction
 
+<!-- hint:video youtube="n_uSamfNsGI" -->
 <!-- hint:slides topic="What is NotebookLM and how it uses grounded AI" slides="3" -->
 
 **Overview:** Google NotebookLM is an AI-powered research and learning tool that grounds every answer in *your* sources. You upload documents, URLs, and videos; ask questions; and get responses backed by numbered citations. It can also generate study guides and Audio Overviews—AI-hosted podcasts from your materials.
@@ -24,7 +25,7 @@
 
 NotebookLM answers from your sources only—unlike a general chatbot, it won't invent facts. Every claim links back to a specific passage.
 
-**Diagnostic question:** Have you ever used an AI chatbot and wondered whether its answer was accurate or made up? What would change if every answer came with a clickable citation to the source?
+**Question:** Have you ever used an AI chatbot and wondered whether its answer was accurate or made up? What would change if every answer came with a clickable citation to the source?
 
 **Checkpoint:** You can articulate why grounding matters—reducing hallucination and building trust.
 
@@ -32,7 +33,11 @@ NotebookLM answers from your sources only—unlike a general chatbot, it won't i
 
 ## Step 1: Create Your First Notebook
 
+**Embed:** https://notebooklm.google/
+
 **Task:** Go to [notebooklm.google](https://notebooklm.google/), sign in, and create a new notebook. Upload one source — pick something you're currently reading or studying (a PDF, a blog post URL, or a YouTube video).
+
+<!-- hint:buttons type="single" prompt="What type of source would you start with?" options="PDF,Website URL,Google Doc,Text paste" -->
 
 **Question:** NotebookLM immediately generated a summary when you uploaded the source. How did it decide what to summarize? What if you disagree with its emphasis?
 
@@ -41,6 +46,8 @@ NotebookLM answers from your sources only—unlike a general chatbot, it won't i
 ---
 
 ## Step 2: Ask a Grounded Question
+
+<!-- hint:card type="concept" title="Grounding: all answers cite your uploaded sources, not general knowledge" -->
 
 **Task:** Ask NotebookLM a specific question about your source. Try something factual ("What does the author recommend for X?") and something analytical ("What are the strengths and weaknesses of the approach described?"). Notice the numbered citations in the response.
 
@@ -97,5 +104,7 @@ NotebookLM answers from your sources only—unlike a general chatbot, it won't i
 **Task:** Create a new notebook for something you actually need: a work project, a course, a personal research interest. Upload real sources, ask real questions, and generate at least one study material (guide, FAQ, or briefing). Create an Audio Overview to listen to later.
 
 **Question:** Having used NotebookLM for a real task, where does it save the most time? Where does it still fall short compared to reading the sources yourself?
+
+<!-- hint:celebrate -->
 
 **Checkpoint:** The user has completed a real-world use case and can articulate NotebookLM's value proposition: speed of synthesis and cross-referencing, with the trade-off of losing nuance and context that comes from deep reading.

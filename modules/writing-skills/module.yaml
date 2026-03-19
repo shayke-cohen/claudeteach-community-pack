@@ -32,11 +32,12 @@ triggers:
 
 visuals:
   diagrams: [diagram-mermaid, diagram-flow]
-  quiz-types: [quiz-timed-choice, quiz-fill-blank]
+  quiz-types: [quiz-timed-choice, quiz-fill-blank, quiz-matching]
   playground: bash
   game-types: [speed-round, scenario]
   web-embeds: true
   slides: true
+  form-types: [self-assessment]
 
 sources:
   - url: "https://docs.cursor.com/agent/skills"

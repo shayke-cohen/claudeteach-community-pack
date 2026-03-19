@@ -1,0 +1,313 @@
+slug: mcp-servers
+title: "MCP Servers — Extending AI Agents with the Model Context Protocol"
+
+objectives:
+  - "Explain the MCP architecture (Host, Client, Server)"
+  - "Configure MCP servers in Claude Desktop, Cursor, or Claude Code"
+  - "Use MCP tools through an AI assistant"
+  - "Build and connect a custom MCP server"
+  - "Apply security best practices for MCP servers"
+
+sections:
+  - title: "Understanding MCP"
+    scenes: [welcome, before-begin, architecture-concept, diagram-roles]
+
+  - title: "Configure and Use Servers"
+    scenes: [configure-concept, terminal-configure, use-tools-concept, terminal-use-tools]
+
+  - title: "MCP Inspector and Building Servers"
+    scenes: [inspector-concept, terminal-inspector, build-server-concept, terminal-build, terminal-connect]
+
+  - title: "Resources and Security"
+    scenes: [tools-vs-resources-concept, terminal-resource, security-concept, terminal-audit]
+
+  - title: "Review and Practice"
+    scenes: [quiz-mcp, exercise-weather, game-sprint, recap]
+
+scenes:
+  - id: welcome
+    type: intro
+    slides: [1, 2]
+    chat:
+      greeting: |
+        Welcome to MCP Servers. The Model Context Protocol lets you plug tools and data
+        sources into Claude, Cursor, and other AI hosts. You'll configure servers, build
+        your own, and apply security best practices.
+    transition: reply
+
+  - id: before-begin
+    type: concept
+    slides: [3]
+    chat:
+      question: |
+        What capability would you most want to add to your AI assistant? A file browser,
+        a calculator, an API client, or something else? Why would that matter for your workflow?
+      checkpoint: |
+        Articulates a concrete capability and why it would help.
+      sources: ["content.md#what-is-mcp"]
+    transition: checkpoint
+
+  - id: architecture-concept
+    type: concept
+    slides: [4, 5]
+    chat:
+      question: |
+        Why is the server a separate process from the host? What would happen if the
+        filesystem tool were built directly into Claude Desktop instead?
+      checkpoint: |
+        Understands separation of concerns — MCP servers are modular, swappable, and can
+        be developed independently from the host application.
+      sources: ["content.md#architecture"]
+    transition: checkpoint
+
+  - id: diagram-roles
+    type: concept
+    slides: [6]
+    chat:
+      question: |
+        Draw or label the three MCP roles: Host, Client, Server. Which role does
+        Claude Desktop play? Where do tools live?
+      checkpoint: |
+        Can diagram the three roles. Understands Claude Desktop is the Host; tools live
+        on Servers; Client is built into the host.
+      sources: ["content.md#architecture"]
+    transition: checkpoint
+
+  - id: configure-concept
+    type: concept
+    slides: [7]
+    chat:
+      question: |
+        The config specifies a command (npx) and args. What does this tell you about
+        how the host launches servers? Why not just point to a URL?
+      checkpoint: |
+        Understands the host launches the server as a child process communicating via
+        stdio — not a URL; command + args spawn the process.
+      sources: ["content.md#configuring-mcp-servers"]
+    transition: checkpoint
+
+  - id: terminal-configure
+    type: terminal
+    slides: [7, 8]
+    terminal:
+      task: "Install the official filesystem MCP server. Add it to your Claude Desktop or Cursor config pointing at a specific directory (e.g., /tmp/mcp-test). Restart and verify the server appears."
+      setup: []
+      validations:
+        - pattern: "mcpServers|mcp\\.json|claude_desktop_config"
+          label: "Edited host config"
+        - pattern: "server-filesystem|@modelcontextprotocol"
+          label: "Configured filesystem server"
+      hints:
+        - "macOS config: ~/Library/Application Support/Claude/claude_desktop_config.json"
+        - "Cursor: .cursor/mcp.json at project root"
+        - "Use command: npx, args: [-y, @modelcontextprotocol/server-filesystem, /tmp/mcp-test]"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: use-tools-concept
+    type: concept
+    slides: [9]
+    chat:
+      question: |
+        The AI chose to call the filesystem tool. How did it know this tool existed and
+        when to use it? What role does the tool's description field play?
+      checkpoint: |
+        Understands the AI reads tool descriptions to decide which tools match user intent.
+      sources: ["content.md#what-servers-provide", "content.md#tools"]
+    transition: checkpoint
+
+  - id: terminal-use-tools
+    type: terminal
+    slides: [9]
+    terminal:
+      task: "Create a few files in the directory your filesystem server can access. Ask the AI: 'What files are in my directory?' or 'Read the contents of test.txt.' Watch the tool calls."
+      setup: []
+      validations:
+        - pattern: "What files|Read.*test\\.txt|list files"
+          label: "Asked AI to use filesystem"
+        - pattern: "list_dir|read_file|filesystem"
+          label: "Observed tool calls"
+      hints:
+        - "Create /tmp/mcp-test and add some files if needed"
+        - "Ask the AI a question that requires reading files"
+        - "Watch which MCP tools the AI invokes"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: inspector-concept
+    type: concept
+    slides: [10, 11]
+    chat:
+      question: |
+        You can call an MCP tool directly without an AI. Why is this useful for debugging?
+        What would you check if the AI wasn't calling your tool correctly?
+      checkpoint: |
+        Understands the Inspector lets you verify tool schemas and behavior independently —
+        rule out server bugs before blaming the AI.
+      sources: ["content.md#debugging"]
+    transition: checkpoint
+
+  - id: terminal-inspector
+    type: terminal
+    slides: [10]
+    terminal:
+      task: "Launch the MCP Inspector with npx @modelcontextprotocol/inspector. Connect to the filesystem server. Browse tools, read schemas, and call one manually."
+      setup: []
+      validations:
+        - pattern: "npx.*inspector|@modelcontextprotocol/inspector"
+          label: "Launched MCP Inspector"
+        - pattern: "connect|filesystem|list_dir"
+          label: "Connected and called a tool"
+      hints:
+        - "Run: npx @modelcontextprotocol/inspector"
+        - "Add the filesystem server (same config as host)"
+        - "Browse tools and test one manually"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: build-server-concept
+    type: concept
+    slides: [12, 13]
+    chat:
+      question: |
+        Your server communicates via stdio (stdin/stdout). Why is stdio the default
+        transport? What are the trade-offs compared to HTTP?
+      checkpoint: |
+        Understands stdio is simple and secure (no network exposure) for local servers;
+        HTTP/SSE enables remote servers.
+      sources: ["content.md#building-your-own-mcp-server"]
+    transition: checkpoint
+
+  - id: terminal-build
+    type: terminal
+    slides: [12, 13]
+    terminal:
+      task: "Create a new Node project and build a minimal MCP server with one tool — e.g., return current date, count words, or generate a random number. Use @modelcontextprotocol/sdk."
+      setup: []
+      validations:
+        - pattern: "npm install.*sdk|@modelcontextprotocol/sdk"
+          label: "Installed MCP SDK"
+        - pattern: "McpServer|server\\.tool|StdioServerTransport"
+          label: "Implemented server with tool"
+      hints:
+        - "mkdir my-mcp-server && cd my-mcp-server && npm init -y"
+        - "npm install @modelcontextprotocol/sdk"
+        - "Add one tool — greet, date, random, etc."
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: terminal-connect
+    type: terminal
+    slides: [14]
+    terminal:
+      task: "Add your custom server to Claude Desktop or Cursor config. Use command: node, args: path/to/your/server.js. Restart and ask the AI a question that should trigger your custom tool."
+      setup: []
+      validations:
+        - pattern: "mcpServers|mcp\\.json"
+          label: "Updated config"
+        - pattern: "node|command.*args"
+          label: "Set command and args for custom server"
+      hints:
+        - "Config: command = 'node', args = ['path/to/server.js']"
+        - "Restart the host after config change"
+        - "If the AI doesn't call your tool: improve the tool description"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: tools-vs-resources-concept
+    type: concept
+    slides: [15]
+    chat:
+      question: |
+        What's the difference between a tool and a resource? When would you use a
+        resource instead of a tool?
+      checkpoint: |
+        Understands tools are for actions (with parameters); resources are for providing
+        context (read-only data with URIs).
+      sources: ["content.md#what-servers-provide", "content.md#resources"]
+    transition: checkpoint
+
+  - id: terminal-resource
+    type: terminal
+    slides: [16]
+    terminal:
+      task: "Extend your server to expose a resource (read-only data). For example, config://my-app or status://summary. The AI can read resources when relevant."
+      setup: []
+      validations:
+        - pattern: "resource|\\.resource\\(|uri"
+          label: "Added resource to server"
+        - pattern: "config://|status://|weather://"
+          label: "Resource has meaningful URI"
+      hints:
+        - "Use server.resource() similar to server.tool()"
+        - "Resources return content arrays like tools"
+        - "A good description helps the AI know when to fetch"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: security-concept
+    type: concept
+    slides: [17]
+    chat:
+      question: |
+        MCP servers run with your user permissions. What could a malicious server do?
+        How would you evaluate a third-party server before installing it?
+      checkpoint: |
+        Understands servers can access anything the user can. Knows to read source code,
+        check for malicious behavior, prefer official servers.
+      sources: ["content.md#security-considerations"]
+    transition: checkpoint
+
+  - id: terminal-audit
+    type: terminal
+    slides: [17, 18]
+    terminal:
+      task: "List every side effect your server can perform (file reads, writes, network, env). Add one safety measure — restrict a path, validate input, or improve error handling."
+      setup: []
+      validations:
+        - pattern: "side effect|audit|restrict|validate"
+          label: "Listed side effects"
+        - pattern: "path|input|error|catch"
+          label: "Added safety measure"
+      hints:
+        - "List: file reads, writes, network calls, env access"
+        - "Restrict filesystem server to one directory"
+        - "Validate inputs; return clear errors instead of crashing"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: quiz-mcp
+    type: quiz
+    questions: [1, 2, 3, 4, 5, 6, 7, 8]
+    transition: completion
+
+  - id: exercise-weather
+    type: exercise
+    ref: "exercises.md#exercise-2"
+    slides: [13]
+    chat:
+      mode: coaching
+    transition: completion
+    optional: true
+
+  - id: game-sprint
+    type: game
+    ref: "game.yaml#speed-round"
+    transition: completion
+    optional: true
+
+  - id: recap
+    type: recap
+    slides: [19]
+    chat:
+      summary: true
+      resources: ["resources.md"]
+      quickRef: "quick-ref.md"
+    transition: end

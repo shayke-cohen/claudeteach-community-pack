@@ -34,6 +34,7 @@ visuals:
   diagrams: [diagram-mermaid, diagram-architecture]
   quiz-types: [quiz-timed-choice, quiz-matching]
   game-types: [speed-round, scenario]
+  form-types: [self-assessment]
   web-embeds: true
   slides: true
   playground: javascript

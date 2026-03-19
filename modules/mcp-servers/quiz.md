@@ -2,6 +2,8 @@
 
 ## Question 1
 
+<!-- VISUAL: drag-order -->
+
 What are the three roles in the MCP architecture?
 
 A) Client, Server, Database
@@ -62,6 +64,8 @@ D) The server's log file
 
 ## Question 6
 
+<!-- VISUAL: matching -->
+
 What is the key difference between an MCP Tool and an MCP Resource?
 
 A) Tools are faster, Resources are slower
@@ -83,3 +87,17 @@ D) stdio works on more operating systems
 
 <!-- ANSWER: B -->
 <!-- EXPLANATION: stdio keeps the server as a local child process with no network surface area. This is more secure than exposing an HTTP endpoint. While stdio can be faster (A), security is the primary reason. HTTP supports JSON fine (C), and both work cross-platform (D). -->
+
+## Question 8
+
+<!-- VISUAL: matching -->
+
+Match MCP capability to description. Which description correctly matches "Resource"?
+
+A) Callable function the AI invokes when user intent matches
+B) Read-only data with URI that provides context
+C) Pre-written template the user or host invokes
+D) Transport layer for stdio or SSE communication
+
+<!-- ANSWER: B -->
+<!-- EXPLANATION: Resources are read-only data identified by URIs (e.g., config://app-settings). Tools (A) are callable. Prompts (C) are templates. Transport (D) refers to stdio/SSE, not a capability type. -->

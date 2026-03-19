@@ -1,0 +1,405 @@
+title: "MCP Servers — Extending AI Agents with the Model Context Protocol"
+deckId: mcp-servers
+mood: professional
+theme: electric
+slides:
+  - title: "Welcome to MCP Servers"
+    step: intro
+    layout: hero
+    accent: "#4361ee"
+    background: gradient
+    blocks:
+      - type: markdown
+        content: |
+          # MCP Servers — Extending AI Agents
+          The Model Context Protocol lets you plug tools and data sources into Claude, Cursor, and other AI hosts. Think of it as USB for AI.
+      - type: video
+        url: "https://youtube.com/embed/kQq4VwEB2Mk"
+        title: "The Model Context Protocol — Intro"
+      - type: list
+        style: cards
+        items:
+          - icon: "🔌"
+            title: "Three Roles"
+            description: "Host, Client, Server"
+          - icon: "🛠️"
+            title: "Tools & Resources"
+            description: "Extend AI with new capabilities"
+          - icon: "🔍"
+            title: "MCP Inspector"
+            description: "Debug and test servers independently"
+          - icon: "📦"
+            title: "Build Your Own"
+            description: "Minimal server with SDK"
+
+  - title: "Lesson Roadmap"
+    step: intro
+    accent: "#58a6ff"
+    blocks:
+      - type: list
+        style: numbered
+        items:
+          - icon: "1️⃣"
+            title: "Understand the Architecture"
+            description: "Host, Client, Server—where do tools live?"
+          - icon: "2️⃣"
+            title: "Configure Your First Server"
+            description: "Filesystem server in Claude Desktop or Cursor"
+          - icon: "3️⃣"
+            title: "Use MCP Tools Through the AI"
+            description: "Ask the AI to use your server's tools"
+          - icon: "4️⃣"
+            title: "MCP Inspector"
+            description: "Browse and debug tools"
+          - icon: "5️⃣"
+            title: "Build a Minimal Server"
+            description: "One tool with the SDK"
+          - icon: "6️⃣"
+            title: "Connect Your Server"
+            description: "Add custom server to host config"
+          - icon: "7️⃣"
+            title: "Add Resources"
+            description: "Read-only data with URIs"
+          - icon: "8️⃣"
+            title: "Security and Best Practices"
+            description: "Audit side effects, add safety"
+      - type: callout
+        style: tip
+        title: "Prerequisite"
+        content: "Claude Desktop or Cursor installed. Node.js for building servers."
+
+  - title: "Before We Begin"
+    step: before
+    accent: "#a371f7"
+    blocks:
+      - type: markdown
+        content: |
+          ## What Capability Would You Add?
+          MCP lets AI assistants read project files, call APIs, query databases. You configure servers; the host launches them; the AI uses them transparently.
+      - type: callout
+        style: concept
+        title: "Checkpoint: Articulate Your Ideal Tool"
+        content: "A file browser, a calculator, an API client? Why would that capability matter for your workflow?"
+
+  - title: "MCP Architecture"
+    step: 1
+    accent: "#58a6ff"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart TB
+            subgraph Host["Host (Claude Desktop, Cursor)"]
+              Client["MCP Client"]
+            end
+            Server["MCP Server"]
+            Tools["Tools"]
+            Resources["Resources"]
+            Host <-->|stdio/SSE| Server
+            Server --> Tools
+            Server --> Resources
+      - type: embed
+        url: "https://modelcontextprotocol.io/"
+        title: "MCP Official Specification"
+      - type: callout
+        style: concept
+        title: "Three Roles"
+        content: "Host = AI app. Client = built into host, manages connections. Server = you build or install. Tools and resources live on the server."
+
+  - title: "Message Flow"
+    step: 1
+    accent: "#a371f7"
+    blocks:
+      - type: callout
+        style: concept
+        title: "Why Is the Server a Separate Process?"
+        content: "Modular and swappable. You can develop servers independently. If the filesystem tool were built into Claude Desktop, you couldn't swap it or version it separately."
+      - type: mermaid
+        content: |
+          sequenceDiagram
+            participant U as User
+            participant H as Host
+            participant C as Client
+            participant S as Server
+            U->>H: Ask question
+            H->>C: Route to server
+            C->>S: Tool call (JSON-RPC)
+            S->>S: Execute tool
+            S->>C: Result
+            C->>H: Result to AI
+            H->>U: Response
+
+  - title: "Diagram the Three Roles"
+    step: 1
+    accent: "#3fb950"
+    blocks:
+      - type: markdown
+        content: |
+          ## Draw It Yourself
+          On paper or in a text file: label Host, Client, Server. Which does Claude Desktop play? Where do tools live? Use the filesystem server as an example.
+      - type: quiz
+        question: "Which MCP role does Claude Desktop play?"
+        options:
+          - label: "Server — it exposes tools"
+            value: "server"
+          - label: "Host — it's the AI application the user interacts with"
+            value: "host"
+          - label: "Client — it manages connections to servers"
+            value: "client"
+        answer: "host"
+        explanation: "Claude Desktop is the Host. The Client is built into it. You install or build Servers that provide tools and resources."
+
+  - title: "Configure the Filesystem Server"
+    step: 2
+    accent: "#58a6ff"
+    blocks:
+      - type: markdown
+        content: |
+          ## Add to Claude Desktop Config
+          Edit the config JSON. The host launches the server with `command` and `args`—as a child process, not a URL.
+      - type: code
+        language: json
+        content: |
+          {
+            "mcpServers": {
+              "filesystem": {
+                "command": "npx",
+                "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp/mcp-test"]
+              }
+            }
+          }
+      - type: callout
+        style: concept
+        title: "Command + Args, Not URL"
+        content: "The host launches the server as a child process. stdio is the default transport. No network needed for local servers."
+
+  - title: "Install and Verify"
+    step: 2
+    accent: "#3fb950"
+    blocks:
+      - type: callout
+        style: tip
+        title: "Config Path"
+        content: "macOS: ~/Library/Application Support/Claude/claude_desktop_config.json. Cursor: .cursor/mcp.json at project root or global settings."
+      - type: markdown
+        content: |
+          ## Restart and Check
+          Install the official filesystem server. Add it to your config. Restart Claude Desktop or Cursor and verify the server appears.
+
+  - title: "Use MCP Tools Through the AI"
+    step: 3
+    accent: "#a371f7"
+    blocks:
+      - type: markdown
+        content: |
+          ## Ask the AI
+          Create a few files in the directory your filesystem server can access. Ask: "What files are in my directory?" or "Read the contents of test.txt."
+      - type: callout
+        style: concept
+        title: "How Does the AI Know Which Tool to Use?"
+        content: "The AI reads tool descriptions. Each tool has a name and description; the AI matches user intent to the right tool. Clear descriptions are critical."
+
+  - title: "MCP Inspector"
+    step: 4
+    accent: "#58a6ff"
+    blocks:
+      - type: code
+        language: bash
+        content: |
+          npx @modelcontextprotocol/inspector
+      - type: markdown
+        content: |
+          ## Debug Without the AI
+          Launch with `npx @modelcontextprotocol/inspector`. Connect to the filesystem server. Browse tools, read schemas, call one manually.
+      - type: callout
+        style: tip
+        title: "Why Call Tools Directly?"
+        content: "If the AI isn't calling your tool correctly, use the Inspector to verify schema and behavior. Rule out server bugs before blaming the AI."
+
+  - title: "Capability Negotiation"
+    step: 4
+    accent: "#d29922"
+    blocks:
+      - type: mermaid
+        content: |
+          sequenceDiagram
+            participant H as Host
+            participant S as Server
+            H->>S: Initialize
+            S->>H: List tools & resources
+            H->>S: Capabilities accepted
+            Note over H,S: Session ready
+      - type: callout
+        style: concept
+        title: "Inspector Replays This"
+        content: "The Inspector connects, lists tools/resources, and lets you call them. Same protocol the host uses—just with a UI instead of the AI."
+
+  - title: "Build a Minimal Server"
+    step: 5
+    accent: "#3fb950"
+    blocks:
+      - type: markdown
+        content: |
+          ## One Tool, Node.js + SDK
+          Create a new Node project. Add one simple tool—current date, word count, random number. Use @modelcontextprotocol/sdk.
+      - type: video
+        url: "https://youtube.com/embed/HyzlYwjoXOQ"
+        title: "Build MCP Server in TypeScript — Fireship"
+      - type: code
+        language: bash
+        content: |
+          mkdir my-mcp-server && cd my-mcp-server
+          npm init -y
+          npm install @modelcontextprotocol/sdk
+      - type: callout
+        style: concept
+        title: "Why stdio?"
+        content: "Simple, secure—no network exposure. The host launches your server as a child; pipes connect them. HTTP/SSE is for remote servers."
+
+  - title: "Minimal Server Code"
+    step: 5
+    accent: "#58a6ff"
+    blocks:
+      - type: code
+        language: javascript
+        content: |
+          import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+          import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+
+          const server = new McpServer({ name: "my-server", version: "1.0.0" });
+
+          server.tool("greet", { name: { type: "string" } }, async ({ name }) => ({
+            content: [{ type: "text", text: `Hello, ${name}!` }],
+          }));
+
+          const transport = new StdioServerTransport();
+          await server.connect(transport);
+      - type: callout
+        style: tip
+        title: "Tool Description Matters"
+        content: "The AI uses the tool name and schema to decide when to call it. Be descriptive."
+
+  - title: "Connect Your Server"
+    step: 6
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Add your custom server to Claude Desktop or Cursor config. Use command: node, args: path/to/your/server.js. Restart and ask the AI a question that should trigger your custom tool."
+        validations:
+          - pattern: 'mcpServers|mcp\.json'
+            label: "Updated config"
+          - pattern: "node|command"
+            label: "Set command and args"
+        hints:
+          - "Config: command = 'node', args = ['path/to/server.js']"
+          - "Restart the host after config change"
+          - "If the AI doesn't call your tool: check the description in the Inspector"
+      - type: callout
+        style: concept
+        title: "First Debug Step"
+        content: "If the AI doesn't call your tool, check the tool description. Does it match the user's intent? Test with the Inspector."
+
+  - title: "Tools vs Resources"
+    step: 7
+    accent: "#a371f7"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            subgraph Tools["Tools"]
+              T1[Actions with params]
+              T2[Return results]
+            end
+            subgraph Resources["Resources"]
+              R1[Read-only data]
+              R2[URIs: config://my-app]
+            end
+      - type: callout
+        style: concept
+        title: "When to Use a Resource"
+        content: "Tools = actions (search, create, modify). Resources = context (config, status summary). Resources provide data without the AI 'doing' anything."
+
+  - title: "Add a Resource"
+    step: 7
+    accent: "#58a6ff"
+    blocks:
+      - type: markdown
+        content: |
+          ## Extend Your Server
+          Expose a resource—e.g., config://my-app or status://summary. Resources use URIs. The AI can read them when relevant.
+      - type: quiz
+        question: "What is the key difference between an MCP Tool and an MCP Resource?"
+        options:
+          - label: "Tools are faster, Resources are slower"
+            value: "speed"
+          - label: "Tools perform actions with parameters; Resources provide read-only data"
+            value: "action"
+          - label: "Tools require authentication, Resources are public"
+            value: "auth"
+        answer: "action"
+        explanation: "Tools are callable functions. Resources are read-only data identified by URIs. Action vs. context."
+
+  - title: "Security and Best Practices"
+    step: 8
+    accent: "#f85149"
+    blocks:
+      - type: callout
+        style: warning
+        title: "MCP Servers Run With Your Permissions"
+        content: "Servers can access anything you can. Review third-party server code before installing. Use env vars for secrets; limit filesystem servers to specific directories."
+      - type: markdown
+        content: |
+          ## Audit Your Server
+          List every side effect: file reads, writes, network calls, env access. Add one safety measure—restrict a path, validate input, or improve error handling.
+
+  - title: "Security Checklist"
+    step: 8
+    accent: "#d29922"
+    blocks:
+      - type: list
+        style: checklist
+        items:
+          - title: "List side effects"
+            checked: true
+            description: "File reads, writes, network, env"
+          - title: "Restrict paths"
+            checked: true
+            description: "Filesystem server to one directory"
+          - title: "Validate inputs"
+            checked: true
+            description: "Reject invalid params"
+          - title: "Handle errors"
+            checked: true
+            description: "Clear messages, no crashes"
+      - type: callout
+        style: tip
+        title: "Evaluate Third-Party Servers"
+        content: "Read the source. Check for malicious behavior. Prefer official servers. Use Smithery.ai for discovery."
+
+  - title: "Congratulations!"
+    step: 8
+    layout: hero
+    accent: "#4361ee"
+    background: gradient
+    blocks:
+      - type: callout
+        style: tip
+        title: "Next Steps"
+        content: "Explore claude-code for AI workflows, or writing-skills for creating Cursor/Claude skills that use MCP."
+      - type: list
+        style: checklist
+        items:
+          - title: "MCP Architecture"
+            checked: true
+            description: "Host, Client, Server—three roles"
+          - title: "Configure Servers"
+            checked: true
+            description: "command + args in Claude Desktop or Cursor"
+          - title: "MCP Inspector"
+            checked: true
+            description: "Debug tools independently"
+          - title: "Build Custom Server"
+            checked: true
+            description: "SDK, tools, resources"
+          - title: "Security"
+            checked: true
+            description: "Audit side effects, add guardrails"

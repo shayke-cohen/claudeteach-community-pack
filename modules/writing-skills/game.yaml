@@ -66,6 +66,22 @@ games:
           - "When the project skill has a higher version number"
         answer: 1
         timeLimit: 22
+      - question: "Why are examples valuable in a skill file?"
+        options:
+          - "They make the file look more professional"
+          - "They act as few-shot prompts, showing the agent the exact pattern to follow"
+          - "They are required by the SKILL.md specification"
+          - "They replace the need for step-by-step instructions"
+        answer: 1
+        timeLimit: 18
+      - question: "What is the main difference between Cursor and Claude Code skill locations?"
+        options:
+          - "Cursor uses JSON, Claude uses YAML"
+          - "Cursor uses .cursor/skills/, Claude uses .claude/skills/ — format is identical"
+          - "Claude skills only work in the cloud"
+          - "Cursor has no global skills directory"
+        answer: 1
+        timeLimit: 20
 
   - type: scenario
     title: "The Skill That Won't Trigger"

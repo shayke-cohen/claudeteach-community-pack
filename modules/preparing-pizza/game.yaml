@@ -66,6 +66,22 @@ games:
           - "Volume in cups"
         answer: 1
         timeLimit: 18
+      - question: "Why do you shape dough into balls before the final proof?"
+        options:
+          - "To make them easier to store"
+          - "Tight balls create surface tension; the final proof relaxes gluten for easier stretching and adds gas for a puffy rim"
+          - "Balls bake more evenly than rectangles"
+          - "It's only for aesthetics"
+        answer: 1
+        timeLimit: 20
+      - question: "What flour is best for Neapolitan-style pizza?"
+        options:
+          - "All-purpose"
+          - "Tipo 00 (or high-quality pizza flour)"
+          - "Whole wheat"
+          - "Cake flour"
+        answer: 1
+        timeLimit: 18
 
   - type: scenario
     title: "Pizza Night Disaster"

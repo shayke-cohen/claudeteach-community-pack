@@ -2,10 +2,10 @@ games:
   - type: command-sprint
     title: "Claude Code Command Sprint"
     challenges:
-      - prompt: "Start Claude Code in project mode from the current directory."
-        answer: "claude -p"
-        alternates: ["claude"]
-        timeLimit: 18
+      - prompt: "Launch Claude Code in interactive mode from the current directory."
+        answer: "claude"
+        alternates: ["claude ."]
+        timeLimit: 15
       - prompt: "Switch Claude Code to plan mode so it proposes changes without editing files."
         answer: "/plan"
         alternates: []
@@ -34,6 +34,14 @@ games:
         answer: "touch CLAUDE.md"
         alternates: ["echo '' > CLAUDE.md", "printf '' > CLAUDE.md"]
         timeLimit: 22
+      - prompt: "Resume the last Claude Code conversation where you left off."
+        answer: "claude --resume"
+        alternates: ["claude -r"]
+        timeLimit: 18
+      - prompt: "Show how much the current session has cost in tokens."
+        answer: "/cost"
+        alternates: []
+        timeLimit: 15
 
   - type: scenario
     title: "The Runaway Agent"

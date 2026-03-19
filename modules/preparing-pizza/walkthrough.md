@@ -24,7 +24,7 @@
 
 Pizza at home rewards patience and technique. A few fundamentals—hydration, fermentation, heat—make the difference between soggy and crispy.
 
-**Diagnostic question:** Have you ever tried making pizza dough, or eaten homemade pizza that disappointed? What do you think went wrong—too thick, too doughy, toppings sliding off?
+**Question:** Have you ever tried making pizza dough, or eaten homemade pizza that disappointed? What do you think went wrong — too thick, too doughy, toppings sliding off?
 
 **Checkpoint:** You can name at least one pizza-making challenge you want to solve.
 
@@ -93,6 +93,8 @@ Pizza at home rewards patience and technique. A few fundamentals—hydration, fe
 ---
 
 ## Step 7: Bake and Evaluate
+
+<!-- hint:celebrate -->
 
 **Task:** Launch the pizza onto your preheated steel/stone (or onto a sheet pan if you don't have one). Bake at your oven's maximum temperature. Watch it — home oven pizzas take 6-10 minutes. If the top isn't browning, switch to broiler for the last 90 seconds.
 

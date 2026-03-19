@@ -1,0 +1,374 @@
+title: "Claude Code — AI-Powered Coding from the Terminal"
+deckId: claude-code
+mood: energetic
+theme: electric
+slides:
+  - title: "Welcome to Claude Code"
+    step: intro
+    layout: hero
+    accent: "#f0883e"
+    background: gradient
+    blocks:
+      - type: markdown
+        content: |
+          # Claude Code — AI-Powered Coding from the Terminal
+          Anthropic's AI coding assistant runs in your terminal. You give it tasks in plain English; it reads, edits, searches, and runs commands—all while you stay in control.
+      - type: video
+        url: "https://youtube.com/embed/pPsRx4BQKHY"
+        title: "Claude Code Demo — Anthropic"
+      - type: list
+        style: cards
+        items:
+          - icon: "🚀"
+            title: "Install and Launch"
+            description: "Run Claude Code from any project directory"
+          - icon: "📋"
+            title: "Plan Mode"
+            description: "Review approaches before implementing"
+          - icon: "📝"
+            title: "CLAUDE.md"
+            description: "Persistent project rules that Claude reads on startup"
+          - icon: "⚡"
+            title: "Built-in Tools"
+            description: "Read, Edit, Shell, Search—Claude decides when to use them"
+
+  - title: "Lesson Roadmap"
+    step: intro
+    accent: "#58a6ff"
+    blocks:
+      - type: list
+        style: numbered
+        items:
+          - icon: "1️⃣"
+            title: "Install and Launch"
+            description: "npm install, launch from a project, observe startup"
+          - icon: "2️⃣"
+            title: "Ask Claude About Your Code"
+            description: "Explore how Claude uses Read and Search tools"
+          - icon: "3️⃣"
+            title: "Make Your First Edit"
+            description: "Add a safe change; watch the Edit tool in action"
+          - icon: "4️⃣"
+            title: "Try Plan Mode"
+            description: "Propose without touching files"
+          - icon: "5️⃣"
+            title: "Use CLAUDE.md"
+            description: "Persist rules across sessions"
+          - icon: "6️⃣"
+            title: "Run Commands Through Claude"
+            description: "Shell tool, permissions, guardrails"
+          - icon: "7️⃣"
+            title: "Multi-File Refactoring"
+            description: "Search → Edit across many files"
+          - icon: "8️⃣"
+            title: "Put It All Together"
+            description: "Full plan-implement-test-commit cycle"
+      - type: callout
+        style: tip
+        title: "Launch From a Project Directory"
+        content: "Claude Code uses the current folder as the workspace root. It reads and edits files relative to where you launch it."
+
+  - title: "Before We Begin"
+    step: before
+    accent: "#a371f7"
+    blocks:
+      - type: markdown
+        content: |
+          ## What Do You Expect?
+          Claude Code works best when launched from inside a project directory. The current folder becomes the workspace root.
+      - type: callout
+        style: concept
+        title: "Checkpoint: Articulate Your Expectations"
+        content: "What would you want an AI coding assistant to do in your terminal? What guardrails would make you trust it with edits to your codebase?"
+
+  - title: "Step 1: Install and Launch"
+    step: 1
+    accent: "#3fb950"
+    blocks:
+      - type: markdown
+        content: |
+          ## Install Claude Code
+          Install globally with npm and launch from any project directory.
+      - type: code
+        language: bash
+        content: |
+          npm install -g @anthropic-ai/claude-code
+          export ANTHROPIC_API_KEY=sk-ant-...
+          cd my-project
+          claude
+      - type: embed
+        url: "https://docs.anthropic.com/en/docs/claude-code"
+        title: "Claude Code Official Docs"
+
+  - title: "Observe the Startup Message"
+    step: 1
+    accent: "#58a6ff"
+    blocks:
+      - type: terminal
+        task: "Install Claude Code globally with npm and launch it inside any project directory. Observe the startup message—what information does Claude display?"
+        validations:
+          - pattern: "npm install.*claude|claude"
+            label: "Claude Code installed and launched"
+          - pattern: "Welcome|Ready|claude"
+            label: "Observed startup message"
+        hints:
+          - "Run npm install -g @anthropic-ai/claude-code"
+          - "Set ANTHROPIC_API_KEY before launching"
+          - "cd into a project folder, then run claude"
+      - type: callout
+        style: concept
+        title: "Why Launch From a Project?"
+        content: "Claude uses the current directory as the workspace root. From your home folder it would have too much context; from a project it focuses on your code."
+
+  - title: "Claude's Tool Flow"
+    step: 2
+    accent: "#a371f7"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            You[You] -->|prompt| Claude[Claude Code]
+            Claude -->|Read| FS[File System]
+            Claude -->|Edit| FS
+            Claude -->|Shell| Term[Terminal]
+            Claude -->|Search| FS
+            Claude -->|response| You
+      - type: callout
+        style: concept
+        title: "You → Claude → Tools"
+        content: "You type a message. Claude thinks, picks tools (Read, Edit, Shell, Search), and responds. You don't call tools directly—Claude decides."
+
+  - title: "Ask Claude About Your Code"
+    step: 2
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Without making any changes, ask Claude a question about your codebase. For example: 'What does this project do?' or 'How is the code organized?' Watch which tools Claude uses."
+        validations:
+          - pattern: "What does|How is|explain|describe"
+            label: "Asked a question about the codebase"
+          - pattern: "Read|Search|read_file|codebase_search"
+            label: "Observed tool usage in response"
+        hints:
+          - "Ask something like 'What does this project do?'"
+          - "Watch the tool calls in Claude's response"
+          - "From an empty directory, Claude would have nothing to work with"
+      - type: callout
+        style: tip
+        title: "How Does Claude Decide What to Read?"
+        content: "Claude explores the file system to build context. It infers relevance from your question and file names. An empty directory gives it nothing."
+
+  - title: "Edit vs Write"
+    step: 3
+    accent: "#58a6ff"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart TD
+            A[Your Request] --> B{New file?}
+            B -->|Yes| C[Write]
+            B -->|No| D[Edit]
+            C --> E[Overwrites entire file]
+            D --> F[Targeted string replacements]
+      - type: quiz
+        question: "Which tool does Claude use for targeted changes to an existing file?"
+        options:
+          - label: "Write — overwrites the whole file"
+            value: "write"
+          - label: "Edit — targeted string replacements"
+            value: "edit"
+          - label: "Search — finds and replaces"
+            value: "search"
+        answer: "edit"
+        explanation: "Edit does targeted string replacements within files. Write overwrites the entire file. Claude uses Edit for tweaks, Write for new files."
+      - type: callout
+        style: concept
+        title: "Edit Is Safer for Existing Files"
+        content: "Edit does targeted replacements; Write overwrites the whole file. Claude uses Edit for small changes and Write for new files or full rewrites."
+
+  - title: "Make Your First Edit"
+    step: 3
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Ask Claude to make a small, safe change—for example, 'Add a comment at the top of README.md explaining the project.' Watch which tool Claude uses."
+        validations:
+          - pattern: "Add.*comment|Add.*README|edit|Edit"
+            label: "Requested an edit"
+          - pattern: "README|readme"
+            label: "Targeted README.md"
+        hints:
+          - "Be specific: which file, what change"
+          - "Watch for the Edit tool in Claude's response"
+          - "Edit does targeted replacements; Write would overwrite"
+      - type: callout
+        style: tip
+        title: "When Would Claude Use Write?"
+        content: "For brand-new files or when you ask for a complete rewrite. Edit is preferred for tweaks to existing code."
+
+  - title: "Mode Switching: Plan, Code, Ask"
+    step: 4
+    accent: "#a371f7"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            subgraph Code["Code mode (default)"]
+              C1[Read + Write + Shell]
+            end
+            subgraph Plan["Plan mode"]
+              P1[Read only, propose changes]
+            end
+            subgraph Ask["Ask mode"]
+              A1[Read only, Q&A]
+            end
+            Code <-->|/plan| Plan
+            Plan <-->|/code| Code
+            Code <-->|Escape| Ask
+      - type: callout
+        style: concept
+        title: "Plan Mode Prevents Wasted Effort"
+        content: "Type /plan to switch. Claude explores and proposes without touching files. Review the approach, then switch to /code to implement."
+
+  - title: "Try Plan Mode"
+    step: 4
+    accent: "#f0883e"
+    blocks:
+      - type: markdown
+        content: |
+          ## Propose Before Implementing
+          Type `/plan` to switch. Ask: "How would you add a /health endpoint to this API?" Claude proposes a plan without touching any files.
+      - type: quiz
+        question: "Which mode should you start with for a complex task?"
+        options:
+          - label: "Code mode — dive straight in"
+            value: "code"
+          - label: "Plan mode — review the approach first"
+            value: "plan"
+          - label: "Ask mode — just explore the codebase"
+            value: "ask"
+        answer: "plan"
+        explanation: "Plan mode lets you review the approach before committing to changes. It prevents wasted effort on the wrong architecture."
+
+  - title: "CLAUDE.md Persists Rules"
+    step: 5
+    accent: "#d29922"
+    blocks:
+      - type: callout
+        style: concept
+        title: "CLAUDE.md — Project-Level and Global"
+        content: "Create CLAUDE.md at the project root. Claude reads it on every startup. Put conventions, rules, and context there. Use ~/.claude/CLAUDE.md for global rules across all projects."
+      - type: code
+        language: markdown
+        content: |
+          # CLAUDE.md
+          ## Conventions
+          - Use ES modules, not CommonJS
+          - Write tests for every new function
+
+  - title: "Use CLAUDE.md"
+    step: 5
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Create a CLAUDE.md file at the root with at least two rules (e.g., 'Use ES modules' and 'Write tests for every new function'). Start a new Claude session and ask it to add a utility function. Does it follow your rules?"
+        validations:
+          - pattern: 'CLAUDE\.md|claude\.md'
+            label: "Created CLAUDE.md"
+          - pattern: "ES modules|tests|convention"
+            label: "Added rules to CLAUDE.md"
+        hints:
+          - "Create CLAUDE.md in the project root"
+          - "Add 2+ rules, then start a fresh Claude session"
+          - "Ask Claude to add a utility—does it follow your rules?"
+      - type: callout
+        style: tip
+        title: "Why Not Type Instructions Every Time?"
+        content: "CLAUDE.md persists across sessions. One place for conventions; Claude always sees them."
+
+  - title: "Run Commands Through Claude"
+    step: 6
+    accent: "#58a6ff"
+    blocks:
+      - type: markdown
+        content: |
+          ## The Shell Tool
+          Claude can run shell commands. Ask it to "run the test suite and fix any failures." It uses the Shell tool, reads output, and reacts to errors.
+      - type: callout
+        style: concept
+        title: "Guardrails: Permission Before Execution"
+        content: "Claude asks before running commands (unless auto-approved). You can review each command. Destructive commands like rm -rf require explicit approval."
+
+  - title: "Multi-File Refactoring"
+    step: 7
+    accent: "#a371f7"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            A[Request] --> B[Search]
+            B --> C[Find all refs]
+            C --> D[Edit each file]
+            D --> E[Verify with tests]
+      - type: callout
+        style: concept
+        title: "Search → Edit → Verify"
+        content: "Claude uses Search to find references, Edit to update them. After a rename, always run tests to catch missed references."
+
+  - title: "Refactor Across Files"
+    step: 7
+    accent: "#3fb950"
+    blocks:
+      - type: markdown
+        content: |
+          ## Try a Multi-File Change
+          Ask Claude to rename a function everywhere it's used. Count how many files it touches.
+      - type: callout
+        style: tip
+        title: "What Could Go Wrong?"
+        content: "Missed references (e.g., in config or strings). Comments. Run tests after refactoring to verify."
+
+  - title: "Put It All Together"
+    step: 8
+    accent: "#f0883e"
+    blocks:
+      - type: video
+        url: "https://youtube.com/embed/LFDT5bS7Mlg"
+        title: "Claude Code Overview — Fireship"
+      - type: markdown
+        content: |
+          ## Full Development Cycle
+          Give Claude a real task. Start in plan mode, review the plan, switch to code mode, let Claude implement, then run tests and commit.
+      - type: callout
+        style: tip
+        title: "Where Human Review Adds Value"
+        content: "Architecture decisions, edge cases, security. Trust Claude for boilerplate and iteration; verify critical paths yourself."
+
+  - title: "Congratulations!"
+    step: 8
+    layout: hero
+    accent: "#f0883e"
+    background: gradient
+    blocks:
+      - type: list
+        style: checklist
+        items:
+          - title: "Install and Launch"
+            checked: true
+            description: "Claude Code from npm, launch from project directory"
+          - title: "Tool Flow"
+            checked: true
+            description: "Read, Edit, Shell, Search—Claude decides when"
+          - title: "Plan Mode"
+            checked: true
+            description: "Review approaches before implementing"
+          - title: "CLAUDE.md"
+            checked: true
+            description: "Persistent project rules across sessions"
+          - title: "Multi-File Refactoring"
+            checked: true
+            description: "Search → Edit → Verify with tests"
+      - type: callout
+        style: tip
+        title: "Next Steps"
+        content: "Explore the ai-pair-programming module for prompting tips, or hooks for automating Claude Code in your workflow."

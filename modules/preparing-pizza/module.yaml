@@ -2,8 +2,8 @@ slug: preparing-pizza
 title: "Preparing Pizza from Scratch — Dough, Sauce, and Technique"
 version: 1.0.0
 description: "Learn to make great pizza at home — from dough science and fermentation to sauce, toppings, and oven techniques across classic styles."
-category: life-skills
-tags: [pizza, cooking, baking, dough, food, life-skills]
+category: fundamentals
+tags: [pizza, cooking, baking, dough, food, fundamentals]
 difficulty: beginner
 
 xp:
@@ -31,9 +31,11 @@ triggers:
 
 visuals:
   diagrams: [diagram-flow]
+  form-types: [self-assessment]
   quiz-types: [quiz-timed-choice, quiz-drag-order]
   game-types: [speed-round, scenario]
   slides: true
+  web-embeds: true
 
 sources:
   - url: "https://www.seriouseats.com/the-pizza-lab-complete-guide"

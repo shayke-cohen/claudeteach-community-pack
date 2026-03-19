@@ -43,12 +43,25 @@
 - Fresh herbs go on AFTER baking
 - Drizzle olive oil at the end
 
-## Troubleshooting
+## Decision Tree: What Went Wrong?
 
-| Problem | Cause | Fix |
-|---------|-------|-----|
-| Tears when stretching | Gluten too tight | Rest 10-15 min more |
-| Soggy center | Too many toppings / low heat | Fewer toppings, hotter oven |
-| Burnt bottom | Steel/stone too hot | Move to higher rack |
-| Bland crust | Short ferment | Cold-ferment 48+ hours |
-| Sticks to peel | Not enough flour | Use semolina, work fast |
+| Symptom | Likely Cause | Fix |
+|---------|---------------|-----|
+| Dough too sticky, won't hold shape | Too much water (high hydration) | Add a bit more flour, or reduce hydration next time (aim for 63-65%) |
+| Dough tears when stretching | Gluten too tight, under-rested | Rest 10-15 min more; shape balls earlier next time |
+| Soggy center | Too many wet toppings or oven not hot enough | Fewer toppings, pre-cook mushrooms/spinach; preheat 60 min |
+| Burnt bottom, raw top | Steel/stone too hot, top not browning | Move to higher rack; use broiler last 90 sec |
+| Dense, bready crust | Under-fermented | Cold-ferment 48+ hours next time; room-temp needs 3-4 hr |
+| Bland flavor | Short ferment, no cold rise | Cold-ferment 24-72 hr; reduce yeast for long ferment |
+| Sticks to peel | Not enough flour under dough | Use semolina; work quickly once topped; shake before launch |
+| Dough didn't rise | Yeast dead, salt on yeast, too cold | Check yeast date; dissolve salt first; use warmer spot |
+
+## Troubleshooting (Quick)
+
+| Problem | Fix |
+|---------|-----|
+| Tears when stretching | Rest 10-15 min more |
+| Soggy center | Fewer toppings, hotter oven |
+| Burnt bottom | Move to higher rack |
+| Bland crust | Cold-ferment 48+ hours |
+| Sticks to peel | Use semolina, work fast |

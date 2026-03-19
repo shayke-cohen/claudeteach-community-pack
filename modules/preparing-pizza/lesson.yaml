@@ -1,0 +1,193 @@
+slug: preparing-pizza
+title: "Preparing Pizza from Scratch — Dough, Sauce, and Technique"
+
+objectives:
+  - "Calculate baker's percentages for any dough recipe"
+  - "Execute proper mixing and kneading techniques"
+  - "Manage cold and room-temperature fermentation"
+  - "Make sauce and choose toppings with restraint"
+  - "Stretch, top, and bake pizza in a home oven"
+
+sections:
+  - title: "Introduction"
+    scenes: [intro, pizza-journey]
+
+  - title: "Before We Begin"
+    scenes: [before-fundamentals]
+
+  - title: "Dough Math and Technique"
+    scenes: [dough-math, mix-knead]
+
+  - title: "Fermentation and Shaping"
+    scenes: [fermentation, shape-balls]
+
+  - title: "Sauce, Stretch, and Bake"
+    scenes: [sauce, stretch-top, bake-evaluate]
+
+  - title: "Review and Next Steps"
+    scenes: [quiz-pizza, exercise-baker-math, game-sprint, recap]
+
+scenes:
+  - id: intro
+    type: intro
+    slides: [1]
+    chat:
+      greeting: |
+        Welcome to pizza from scratch! Great homemade pizza starts with dough —
+        baker's percentages, gluten development, fermentation — then sauce,
+        shaping, and high-heat baking. Have you tried making pizza dough before?
+        What challenges did you run into?
+    transition: reply
+
+  - id: pizza-journey
+    type: concept
+    slides: [2]
+    chat:
+      question: |
+        Pizza at home rewards patience and technique. What do you think
+        separates soggy, disappointing homemade pizza from crispy, delicious
+        results? Hydration, heat, fermentation — where would you start?
+      checkpoint: |
+        Can name at least one pizza-making challenge they want to solve.
+        Understands fundamentals like hydration and heat matter.
+      sources: ["content.md#why-make-pizza-from-scratch"]
+    transition: checkpoint
+
+  - id: before-fundamentals
+    type: concept
+    slides: [3]
+    chat:
+      question: |
+        Have you ever tried making pizza dough, or eaten homemade pizza that
+        disappointed? What do you think went wrong — too thick, too doughy,
+        toppings sliding off?
+      checkpoint: |
+        Understands common failure modes: soggy from low heat or wet toppings,
+        dense from under-fermentation. Can articulate one fix.
+      sources: ["content.md#key-process-flow"]
+    transition: checkpoint
+
+  - id: dough-math
+    type: concept
+    slides: [4, 5]
+    chat:
+      question: |
+        Why do bakers use percentages instead of cups? For 500g flour at
+        65% hydration — how much water? What happens if you change water
+        to 70%?
+      checkpoint: |
+        Calculates 500g flour, 325g water, 12.5g salt, 2.5g yeast. Understands
+        baker's percentages scale proportionally. Higher hydration = softer,
+        more open-crumb dough but harder to handle.
+      sources: ["content.md#the-dough"]
+    transition: checkpoint
+
+  - id: mix-knead
+    type: concept
+    slides: [6]
+    chat:
+      question: |
+        Why do we dissolve salt in water before adding yeast — and not the
+        other way around? What does the windowpane test actually tell you
+        about the dough?
+      checkpoint: |
+        Understands salt directly on yeast can kill it. The windowpane test
+        shows gluten has formed a strong network that traps gas.
+      sources: ["content.md#mixing-and-kneading"]
+    transition: checkpoint
+
+  - id: fermentation
+    type: concept
+    slides: [7, 8]
+    chat:
+      question: |
+        Pizza shops ferment their dough for 2-3 days. Why? What flavors
+        develop during long fermentation that you don't get in 2 hours?
+      checkpoint: |
+        Understands longer fermentation produces organic acids, alcohols,
+        and complex flavor. Short fermentation = neutral, bready taste.
+      sources: ["content.md#fermentation"]
+    transition: checkpoint
+
+  - id: shape-balls
+    type: concept
+    slides: [9]
+    chat:
+      question: |
+        Why do we shape into balls and then wait again? What's happening
+        inside the dough during this final proof?
+      checkpoint: |
+        Understands final proof relaxes gluten (easier stretching) and
+        generates last-round gas for the puffy rim.
+      sources: ["content.md#fermentation"]
+    transition: checkpoint
+
+  - id: sauce
+    type: concept
+    slides: [10]
+    chat:
+      question: |
+        Most pasta sauces cook for 30+ minutes. Why is pizza sauce better
+        raw? What does the oven do that the stovetop does differently?
+      checkpoint: |
+        Understands the oven's intense heat concentrates tomato flavor in
+        minutes. Pre-cooking would make it taste dull and overcooked.
+      sources: ["content.md#the-sauce"]
+    transition: checkpoint
+
+  - id: stretch-top
+    type: concept
+    slides: [11]
+    chat:
+      question: |
+        Your instinct is to add lots of toppings. Why is restraint important?
+        What happens to a pizza loaded with 8 toppings?
+      checkpoint: |
+        Understands overloaded pizza traps steam, preventing the crust from
+        crisping. Less is more — 3-4 toppings max.
+      sources: ["content.md#topping-principles"]
+    transition: checkpoint
+
+  - id: bake-evaluate
+    type: concept
+    slides: [12]
+    chat:
+      question: |
+        You just made pizza from scratch. Compare it to delivery: what's
+        better, what's different, and what would you change next time?
+      checkpoint: |
+        Has finished a pizza. Can identify areas for improvement: dough
+        hydration, fermentation time, oven technique, or topping balance.
+        Understands pizza-making is iterative.
+      sources: ["content.md#oven-techniques"]
+    transition: checkpoint
+
+  - id: quiz-pizza
+    type: quiz
+    slides: [3]
+    questions: [1, 2, 3, 4, 5]
+    transition: completion
+
+  - id: exercise-baker-math
+    type: exercise
+    ref: "exercises.md#exercise-1"
+    slides: [4]
+    chat:
+      mode: coaching
+    transition: completion
+    optional: true
+
+  - id: game-sprint
+    type: game
+    ref: "game.yaml#speed-round"
+    transition: completion
+    optional: true
+
+  - id: recap
+    type: recap
+    slides: [13]
+    chat:
+      summary: true
+      resources: ["resources.md"]
+      quickRef: "quick-ref.md"
+    transition: end

@@ -71,3 +71,27 @@ D) They replace the need for step-by-step instructions
 
 <!-- ANSWER: B -->
 <!-- EXPLANATION: Examples work as few-shot prompts — they show the agent a concrete input/output pattern to follow. This is more effective than instructions alone for establishing format and style. Length (A) doesn't help. Examples aren't required (C) but are strongly recommended. They complement instructions, not replace them (D). -->
+
+## Question 7
+
+<!-- VISUAL: matching -->
+
+Match each skill concept to its description:
+
+| Concept | Description |
+|---------|-------------|
+| description | The trigger—agent reads this to decide when to use the skill |
+| guard rails | Explicit "never do this" rules the agent follows |
+| numbered steps | Prescriptive structure with tool references |
+| examples | Few-shot prompts establishing input/output patterns |
+
+<!-- ANSWER: description→trigger; guard rails→never do; numbered steps→prescriptive; examples→few-shot -->
+
+## Question 8
+
+Complete the SKILL.md frontmatter. The _____ field tells the agent WHEN to use this skill.
+
+Fill in the blank: __________
+
+<!-- ANSWER: description -->
+<!-- VISUAL: fill-blank -->

@@ -1,5 +1,19 @@
 # Preparing Pizza from Scratch — Dough, Sauce, and Technique
 
+<!-- hint:slides topic="Pizza from scratch: dough science, fermentation, sauce, styles (Neapolitan, New York, Detroit), oven techniques" slides="5" -->
+
+## Key Process Flow
+
+```mermaid
+flowchart LR
+  A[Ingredients] --> B[Mix]
+  B --> C[Ferment]
+  C --> D[Shape]
+  D --> E[Top]
+  E --> F[Bake]
+  F --> G[Evaluate]
+```
+
 ## Why Make Pizza from Scratch?
 
 Store-bought pizza is convenient, but homemade pizza is a different experience. You control every ingredient, you learn a fundamental baking skill, and the results can surpass most restaurants. The core is simple: flour, water, salt, yeast, heat.

@@ -35,6 +35,8 @@ visuals:
   quiz-types: [quiz-timed-choice, quiz-matching]
   game-types: [speed-round]
   slides: true
+  form-types: [self-assessment]
+  web-embeds: true
 
 sources:
   - url: "https://notebooklm.google/"

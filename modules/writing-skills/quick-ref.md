@@ -28,6 +28,15 @@ What this skill does and when to use it.
 **Agent does:** ...
 ```
 
+## Decision Tree: Where Should My Skill Live?
+
+| Use case | Location |
+|----------|----------|
+| All projects | Global: `~/.cursor/skills/` or `~/.claude/skills/` |
+| One repo only | Project: `.cursor/skills/` or `.claude/skills/` in repo |
+| Cursor | `.cursor/skills/` |
+| Claude Code | `.claude/skills/` |
+
 ## Skill Directories
 
 | Scope | Cursor | Claude Code |

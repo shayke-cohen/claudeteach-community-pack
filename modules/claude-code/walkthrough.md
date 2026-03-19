@@ -24,13 +24,15 @@
 
 Claude Code works best when launched from inside a project directory—it uses the current folder as the workspace root and reads files relative to that.
 
-**Diagnostic question:** What do you expect an AI coding assistant to be able to do in your terminal? What would make you trust it with edits to your codebase?
+**Question:** What do you expect an AI coding assistant to be able to do in your terminal? What would make you trust it with edits to your codebase?
 
 **Checkpoint:** You can articulate what you hope to get from an AI coding assistant and what guardrails would matter.
 
 ---
 
 ## Step 1: Install and Launch
+
+**Embed:** https://docs.anthropic.com/en/docs/claude-code
 
 <!-- hint:terminal -->
 
@@ -69,6 +71,7 @@ Claude Code works best when launched from inside a project directory—it uses t
 ## Step 4: Try Plan Mode
 
 <!-- hint:diagram mermaid-type="flowchart" topic="Claude Code mode switching: default → /plan (review) → /code (implement)" -->
+<!-- hint:buttons type="single" prompt="Which mode should you start with?" options="Code mode,Plan mode,Ask mode" -->
 
 **Task:** Type `/plan` to switch to plan mode. Now ask Claude: "How would you add a /health endpoint to this API?" Claude will propose a plan without touching any files.
 
@@ -81,6 +84,7 @@ Claude Code works best when launched from inside a project directory—it uses t
 ## Step 5: Use CLAUDE.md
 
 <!-- hint:terminal -->
+<!-- hint:card type="concept" title="CLAUDE.md persists rules across sessions — project-level and global" -->
 
 **Task:** Create a `CLAUDE.md` file at the root of your project with at least two rules (e.g., "Use ES modules, not CommonJS" and "Write tests for every new function"). Then start a new Claude session and ask it to add a utility function. Does it follow your rules?
 
@@ -111,6 +115,8 @@ Claude Code works best when launched from inside a project directory—it uses t
 ---
 
 ## Step 8: Put It All Together
+
+<!-- hint:celebrate -->
 
 **Task:** Give Claude a real task from your backlog. Start in plan mode, review the plan, switch to code mode, let Claude implement it, then ask Claude to run tests and commit the result.
 

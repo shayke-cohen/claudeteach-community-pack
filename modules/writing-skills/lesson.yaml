@@ -1,0 +1,303 @@
+slug: writing-skills
+title: "Writing Skills for Claude and Cursor — Extend Your AI Agent"
+
+objectives:
+  - "Explain the anatomy of a SKILL.md file"
+  - "Write effective trigger descriptions for skill activation"
+  - "Structure prescriptive instructions that agents follow reliably"
+  - "Install and test skills in Cursor and Claude Code"
+  - "Create project-scoped skills for team conventions"
+
+sections:
+  - title: "Introduction"
+    scenes: [intro, what-youll-learn]
+
+  - title: "Before We Begin"
+    scenes: [before-reflection, quick-check-trigger]
+
+  - title: "Explore and Write Frontmatter"
+    scenes: [explore-skills, explore-terminal, write-frontmatter, frontmatter-terminal]
+
+  - title: "Instructions and Examples"
+    scenes: [instructions-body, instructions-terminal, add-example, example-terminal]
+
+  - title: "Install, Test, and Iterate"
+    scenes: [install-test, install-terminal, iterate-refine, project-skill]
+
+  - title: "Review and Next Steps"
+    scenes: [quiz-skills, exercise-component, recap]
+
+scenes:
+  - id: intro
+    type: intro
+    slides: [1, 2]
+    chat:
+      greeting: |
+        Welcome! Skills extend AI agents like Claude Code and Cursor with
+        specialized capabilities. Have you ever given an AI agent the same
+        instructions twice and gotten different results? Skills let you
+        codify repeatable workflows so the agent knows exactly when and how
+        to help.
+    transition: reply
+
+  - id: what-youll-learn
+    type: concept
+    slides: [2]
+    chat:
+      question: |
+        What would help an agent know *when* to apply your instructions
+        without you repeating yourself? Think about what makes instructions
+        "sticky" or reusable.
+      checkpoint: |
+        Understands skills solve the trigger problem — the agent reads a
+        description to decide when to use a skill.
+      sources: ["content.md#what-are-skills"]
+    transition: checkpoint
+
+  - id: before-reflection
+    type: concept
+    slides: [3]
+    chat:
+      question: |
+        Have you ever given an AI agent the same instructions twice and
+        gotten different results? What makes instructions "sticky" or
+        reusable?
+      checkpoint: |
+        Reflects on instruction consistency. Thinks about what would help
+        the agent know when to apply instructions.
+      sources: ["content.md#anatomy-of-a-skill-md"]
+    transition: checkpoint
+
+  - id: quick-check-trigger
+    type: concept
+    slides: [4]
+    chat:
+      question: |
+        What is the most important field in a SKILL.md frontmatter? If the
+        description said "Helps with code," would the agent know when to
+        use it?
+      checkpoint: |
+        Understands the description field is the trigger mechanism.
+        Knows vague descriptions match too many or too few requests.
+      sources: ["content.md#frontmatter"]
+    transition: checkpoint
+
+  - id: explore-skills
+    type: concept
+    slides: [5, 6]
+    chat:
+      question: |
+        What makes the description field different from the body? If the
+        description said "Helps with code," would the agent know when
+        to use it?
+      checkpoint: |
+        Has read at least one real skill file. Can identify frontmatter
+        (name, description) vs. body (instructions). Understands
+        description is the trigger.
+      sources: ["content.md#where-skills-live"]
+    transition: checkpoint
+
+  - id: explore-terminal
+    type: terminal
+    slides: [5]
+    terminal:
+      task: "List the contents of ~/.cursor/skills/ (or ~/.claude/skills/). Read one SKILL.md file and identify its frontmatter vs. body."
+      setup: []
+      validations:
+        - pattern: "ls|list|dir|cat|read"
+          label: "Explored the skills directory"
+        - pattern: "SKILL\\.md|frontmatter|description"
+          label: "Read a skill file"
+      hints:
+        - "Try: ls ~/.cursor/skills/ or ls ~/.claude/skills/"
+        - "Use cat or your editor to read a SKILL.md"
+        - "The frontmatter is between --- lines at the top"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: write-frontmatter
+    type: concept
+    slides: [7]
+    chat:
+      question: |
+        If two skills have overlapping descriptions, what happens? How
+        would you make your description specific enough to avoid false
+        matches?
+      checkpoint: |
+        Has written frontmatter with a focused, action-oriented description.
+        Understands specificity prevents false triggers.
+      sources: ["content.md#writing-effective-trigger-descriptions"]
+    transition: checkpoint
+
+  - id: frontmatter-terminal
+    type: terminal
+    slides: [8]
+    terminal:
+      task: "Create a minimal SKILL.md with only frontmatter. Use a task you repeat (e.g., create a component, set up a route). Focus on making the description specific."
+      setup: []
+      validations:
+        - pattern: "description:|name:"
+          label: "Frontmatter written"
+        - pattern: "---"
+          label: "Valid YAML frontmatter"
+      hints:
+        - "Use mkdir and touch to create ~/.cursor/skills/my-skill/SKILL.md"
+        - "The description should answer: when exactly does this skill activate?"
+        - "Avoid vague phrases like 'help with' or 'stuff'"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: instructions-body
+    type: concept
+    slides: [9]
+    chat:
+      question: |
+        You wrote numbered steps. Why is this better than a paragraph of
+        prose? What happens if you skip the tool guidance — will the agent
+        still know what to do?
+      checkpoint: |
+        Has a structured skill body with numbered steps, tool references,
+        and at least one guard rail. Understands explicit structure
+        reduces ambiguity.
+      sources: ["content.md#skill-instructions-best-practices"]
+    transition: checkpoint
+
+  - id: instructions-terminal
+    type: terminal
+    slides: [10]
+    terminal:
+      task: "Add a body to your skill with at least 3 numbered steps. Reference specific tools (Read, Write, Edit, Shell). Add one guard rail (e.g., NEVER delete X, ALWAYS run Y)."
+      setup: []
+      validations:
+        - pattern: "1\\.|2\\.|3\\.|Read|Write|Edit|Shell"
+          label: "Numbered steps with tool references"
+        - pattern: "NEVER|ALWAYS|guard|rule"
+          label: "Guard rail present"
+      hints:
+        - "Example: 1. Use Read to load the schema. 2. Use Edit to update..."
+        - "Guard rail: NEVER delete migration files."
+        - "Be explicit — the agent follows what you write"
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: add-example
+    type: concept
+    slides: [11]
+    chat:
+      question: |
+        Why do examples help the agent more than just instructions alone?
+        Think about how few-shot prompting works.
+      checkpoint: |
+        Understands examples establish patterns the agent follows.
+        Connects this to few-shot prompting.
+      sources: ["content.md#skill-instructions-best-practices"]
+    transition: checkpoint
+
+  - id: example-terminal
+    type: terminal
+    slides: [12]
+    terminal:
+      task: "Add an Example section to your skill. Include a sample user request and the exact steps/files/commands the agent should produce."
+      setup: []
+      validations:
+        - pattern: "Example|example|User says|Agent should"
+          label: "Example section added"
+      hints:
+        - "Show input → output. Concrete beats abstract."
+        - "Include file paths and command names."
+        - "One realistic example is enough to start."
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: install-test
+    type: concept
+    slides: [13, 14, 15]
+    chat:
+      question: |
+        The agent didn't pick up your skill (or did). What could cause a
+        miss? How would you debug it?
+      checkpoint: |
+        Has installed and tested the skill. If it didn't trigger, can
+        reason about causes: description mismatch, wrong directory,
+        session not restarted.
+      sources: ["content.md#testing-your-skill"]
+    transition: checkpoint
+
+  - id: install-terminal
+    type: terminal
+    slides: [14]
+    terminal:
+      task: "Save your skill to ~/.cursor/skills/<name>/SKILL.md (or ~/.claude/skills/). Start a new session. Give a prompt that should trigger your skill. Did the agent use it?"
+      setup: []
+      validations:
+        - pattern: "mkdir|touch|echo|cp"
+          label: "Skill file saved"
+        - pattern: "SKILL\\.md|skills/"
+          label: "Skills directory path used"
+      hints:
+        - "Path: ~/.cursor/skills/my-skill/SKILL.md"
+        - "Phrase your prompt to match the description."
+        - "If it didn't trigger: sharpen the description, check the path."
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: iterate-refine
+    type: concept
+    slides: [16, 17]
+    chat:
+      question: |
+        How do you know when a skill is "done"? What's the minimum viable
+        skill, and when would you invest in making it more detailed?
+      checkpoint: |
+        Has iterated at least once and improved the skill based on feedback.
+        Understands skills are living documents.
+      sources: ["content.md#common-mistakes"]
+    transition: checkpoint
+
+  - id: project-skill
+    type: terminal
+    slides: [18]
+    terminal:
+      task: "Create a project-scoped skill. Save it to .cursor/skills/<name>/SKILL.md (or .claude/skills/) in a repo. Make it repo-specific (e.g., deploy, lint, or test conventions)."
+      setup: []
+      validations:
+        - pattern: "\\.cursor/skills|\\.claude/skills"
+          label: "Project path used"
+        - pattern: "mkdir|touch|SKILL\\.md"
+          label: "Skill file created"
+      hints:
+        - "Project skills take precedence in that repo."
+        - "Use for: deploy scripts, project-specific lint rules, repo conventions."
+        - "Global for universal workflows; project for repo-specific ones."
+    chat:
+      mode: coaching
+    transition: validation
+
+  - id: quiz-skills
+    type: quiz
+    slides: [4]
+    questions: [1, 2, 3, 4, 5]
+    transition: completion
+
+  - id: exercise-component
+    type: exercise
+    ref: "exercises.md#exercise-1"
+    slides: [11]
+    chat:
+      mode: coaching
+    transition: completion
+    optional: true
+
+  - id: recap
+    type: recap
+    slides: [19]
+    chat:
+      summary: true
+      resources: ["resources.md"]
+      quickRef: "quick-ref.md"
+    transition: end

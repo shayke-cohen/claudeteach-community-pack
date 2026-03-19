@@ -1,0 +1,397 @@
+title: "Writing Skills for Claude and Cursor"
+deckId: "writing-skills"
+mood: professional
+theme: editorial
+slides:
+  - title: "Welcome — Extend Your AI Agent"
+    step: intro
+    layout: hero
+    accent: "#c41e3a"
+    background: gradient
+    blocks:
+      - type: markdown
+        content: |
+          # Writing Skills for Claude and Cursor
+          Learn to write SKILL.md files that give your AI agent specialized capabilities.
+      - type: video
+        url: "https://youtube.com/embed/tm94DULupNc"
+        title: "How To Use Cursor Agents For Beginners"
+      - type: list
+        style: cards
+        items:
+          - icon: "📂"
+            title: "Where skills live"
+            description: "Trigger descriptions and directory structure"
+          - icon: "📝"
+            title: "Frontmatter vs. body"
+            description: "The trigger mechanism that activates skills"
+          - icon: "🔧"
+            title: "Structured instructions"
+            description: "Numbered steps, tool guidance, guard rails"
+          - icon: "✨"
+            title: "Examples and testing"
+            description: "Few-shot prompts and iteration"
+
+  - title: "What You'll Learn"
+    step: intro
+    accent: "#58a6ff"
+    blocks:
+      - type: list
+        style: numbered
+        items:
+          - icon: "1️⃣"
+            title: "Explore existing skills"
+            description: "Browse ~/.cursor/skills/ and docs"
+          - icon: "2️⃣"
+            title: "Write frontmatter"
+            description: "Craft the description trigger"
+          - icon: "3️⃣"
+            title: "Write instructions body"
+            description: "Numbered steps and tool guidance"
+          - icon: "4️⃣"
+            title: "Add a worked example"
+            description: "Few-shot prompting"
+          - icon: "5️⃣"
+            title: "Install and test"
+            description: "Verify your skill activates"
+          - icon: "6️⃣"
+            title: "Iterate and improve"
+            description: "Sharpen based on feedback"
+          - icon: "7️⃣"
+            title: "Project-scoped skill"
+            description: "Global vs. repo-specific"
+      - type: callout
+        style: tip
+        title: "Prerequisites"
+        content: "Have Claude Code or Cursor installed. A simple task you repeat often will make this more tangible."
+
+  - title: "Before We Begin"
+    step: before
+    accent: "#a371f7"
+    blocks:
+      - type: callout
+        style: concept
+        title: "Reflection Question"
+        content: "Have you ever given an AI agent the same instructions twice and gotten different results? What makes instructions 'sticky' or reusable?"
+      - type: markdown
+        content: |
+          Think about what would help the agent know *when* to apply your instructions without you repeating yourself.
+          Skills solve exactly that problem.
+
+  - title: "Quick Check — What Triggers a Skill?"
+    step: before
+    accent: "#58a6ff"
+    blocks:
+      - type: quiz
+        question: "What is the most important field in a SKILL.md frontmatter?"
+        options:
+          - label: "name"
+            value: "name"
+          - label: "description"
+            value: "description"
+          - label: "version"
+            value: "version"
+          - label: "author"
+            value: "author"
+        answer: "description"
+        explanation: "The description field is the trigger mechanism — the agent reads it to decide if the skill matches. Without a good description, the skill will never activate."
+
+  - title: "Step 1 — Explore Existing Skills"
+    step: 1
+    accent: "#3fb950"
+    blocks:
+      - type: embed
+        url: "https://docs.cursor.com/agent/skills"
+        title: "Cursor Skills Documentation"
+      - type: markdown
+        content: |
+          Browse `~/.cursor/skills/` and `~/.claude/skills/` (if they exist).
+          Pick one skill and read its SKILL.md. Note the frontmatter and instruction structure.
+      - type: terminal
+        task: "List the contents of ~/.cursor/skills/ (or ~/.claude/skills/). Read one SKILL.md file and identify its frontmatter vs. body."
+        validations:
+          - pattern: "ls|list|dir|cat|read"
+            label: "Explored the skills directory"
+          - pattern: "SKILL\\.md|frontmatter|description"
+            label: "Read a skill file"
+        hints:
+          - "Try: ls ~/.cursor/skills/ or ls ~/.claude/skills/"
+          - "Use cat or your editor to read a SKILL.md"
+          - "The frontmatter is between --- lines at the top"
+
+  - title: "How Skills Activate"
+    step: 1
+    accent: "#a371f7"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            A[User Query] --> B{Description Match?}
+            B -->|Yes| C[Skill Loaded]
+            B -->|No| D[Agent Default Behavior]
+            C --> E[Agent Executes Instructions]
+      - type: callout
+        style: concept
+        title: "The Description Is the Trigger"
+        content: "The agent reads the description field to decide if your skill matches. If the description said 'Helps with code,' it would match everything — too vague to be useful."
+
+  - title: "Step 2 — Write Your Frontmatter"
+    step: 2
+    accent: "#d29922"
+    blocks:
+      - type: markdown
+        content: |
+          Choose a simple task you repeat often. Write just the frontmatter.
+          Focus entirely on the `description` field — it controls when your skill activates.
+      - type: code
+        language: yaml
+        content: |
+          ---
+          name: my-skill
+          description: "Create a new React component with tests when the user asks for component scaffolding."
+          ---
+      - type: callout
+        style: tip
+        title: "Specificity Prevents False Triggers"
+        content: "If two skills have overlapping descriptions, the agent may pick the wrong one. Make yours action-oriented and specific."
+
+  - title: "Step 2 — Practice: Draft Your Description"
+    step: 2
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Create a minimal SKILL.md with only frontmatter. Use a task you repeat (e.g., create a component, set up a route). Focus on making the description specific."
+        validations:
+          - pattern: "description:|name:"
+            label: "Frontmatter written"
+          - pattern: "---"
+            label: "Valid YAML frontmatter"
+        hints:
+          - "Use mkdir and touch to create ~/.cursor/skills/my-skill/SKILL.md"
+          - "The description should answer: when exactly does this skill activate?"
+          - "Avoid vague phrases like 'help with' or 'stuff'"
+
+  - title: "Step 3 — Write the Instructions Body"
+    step: 3
+    accent: "#58a6ff"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart TD
+            A[SKILL.md] --> B[Frontmatter]
+            A --> C[Instructions]
+            A --> D[Examples]
+            B --> B1[name]
+            B --> B2[description]
+            C --> C1[Numbered Steps]
+            C --> C2[Tool Guidance]
+            C --> C3[Guard Rails]
+      - type: markdown
+        content: |
+          Structure the body as numbered steps. For each step, specify which tool to use (Read, Write, Edit, Shell, Search).
+          Include at least one guard rail — a "never do this" rule.
+      - type: callout
+        style: warning
+        title: "Prescriptive Beats Descriptive"
+        content: "Numbered steps with tool references reduce ambiguity. A paragraph of prose leaves too much to interpretation."
+
+  - title: "Step 3 — Practice: Add Instructions"
+    step: 3
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Add a body to your skill with at least 3 numbered steps. Reference specific tools (Read, Write, Edit, Shell). Add one guard rail (e.g., NEVER delete X, ALWAYS run Y)."
+        validations:
+          - pattern: "1\\.|2\\.|3\\.|Read|Write|Edit|Shell"
+            label: "Numbered steps with tool references"
+          - pattern: "NEVER|ALWAYS|guard|rule"
+            label: "Guard rail present"
+        hints:
+          - "Example: 1. Use Read to load the schema. 2. Use Edit to update..."
+          - "Guard rail: NEVER delete migration files."
+          - "Be explicit — the agent follows what you write"
+
+  - title: "Step 4 — Add a Worked Example"
+    step: 4
+    accent: "#a371f7"
+    blocks:
+      - type: markdown
+        content: |
+          Add an "Example" section showing a sample user request and the expected agent behavior.
+          Which files get created? Which commands run?
+      - type: code
+        language: markdown
+        content: |
+          ## Example
+
+          **User says:** "Add a /health endpoint"
+
+          **Agent should:**
+          1. Create `src/routes/health.ts` with GET handler
+          2. Register route in `src/app.ts`
+          3. Add test in `health.test.ts`
+          4. Run tests to verify
+      - type: callout
+        style: concept
+        title: "Few-Shot Prompting"
+        content: "Examples establish patterns the agent follows. They're more effective than instructions alone for format and style."
+
+  - title: "Step 4 — Practice: Add Your Example"
+    step: 4
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Add an Example section to your skill. Include a sample user request and the exact steps/files/commands the agent should produce."
+        validations:
+          - pattern: "Example|example|User says|Agent should"
+            label: "Example section added"
+        hints:
+          - "Show input → output. Concrete beats abstract."
+          - "Include file paths and command names."
+          - "One realistic example is enough to start."
+
+  - title: "Step 5 — Where Skills Live"
+    step: 5
+    accent: "#d29922"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart TB
+            subgraph Global
+              A["~/.cursor/skills/"]
+              B["~/.claude/skills/"]
+            end
+            subgraph Project
+              C[".cursor/skills/"]
+              D[".claude/skills/"]
+            end
+            A --> E[Available everywhere]
+            B --> E
+            C --> F[This repo only]
+            D --> F
+      - type: markdown
+        content: |
+          Save your SKILL.md to the correct directory. Cursor: `~/.cursor/skills/<name>/SKILL.md`. Claude: `~/.claude/skills/<name>/SKILL.md`.
+          Start a new session and give a prompt that should trigger it.
+      - type: callout
+        style: tip
+        title: "Session Restart Required"
+        content: "Skills are read on session start. If the agent didn't pick it up, try a new conversation. Check description match and directory path."
+
+  - title: "Step 5 — Install and Test"
+    step: 5
+    accent: "#3fb950"
+    blocks:
+      - type: terminal
+        task: "Save your skill to ~/.cursor/skills/<name>/SKILL.md (or ~/.claude/skills/). Start a new session. Give a prompt that should trigger your skill. Did the agent use it?"
+        validations:
+          - pattern: "mkdir|touch|echo|cp"
+            label: "Skill file saved"
+        hints:
+          - "Path: ~/.cursor/skills/my-skill/SKILL.md"
+          - "Phrase your prompt to match the description."
+          - "If it didn't trigger: sharpen the description, check the path."
+
+  - title: "Claude Code Plugins — Skills and MCP"
+    step: 5
+    accent: "#58a6ff"
+    blocks:
+      - type: video
+        url: "https://youtube.com/embed/tnhdIjdI-ss"
+        title: "Claude Code Plugins: AI Extensions That Change Everything"
+      - type: callout
+        style: tip
+        title: "Same Format, Different Paths"
+        content: "Cursor and Claude Code use the same SKILL.md format. Only the directory path differs. Skills work the same in both."
+
+  - title: "Step 6 — Iterate and Refine"
+    step: 6
+    accent: "#a371f7"
+    blocks:
+      - type: callout
+        style: concept
+        title: "Skills Are Living Documents"
+        content: "Based on your test, improve the skill. Common fixes: sharpen the description, add a missing step, include error handling ('if tests fail, fix them before proceeding')."
+      - type: markdown
+        content: |
+          How do you know when a skill is "done"? The minimum viable skill works once. Invest in more detail when you use it often and hit edge cases.
+      - type: terminal
+        task: "Make one improvement to your skill based on your test. Sharpen the description, add a step, or add error handling. Save and test again."
+        validations:
+          - pattern: "."
+            label: "Skill updated"
+        hints:
+          - "If it didn't trigger: make the description more specific."
+          - "If it misbehaved: add a guard rail or clarify a step."
+          - "Iteration is normal — skills improve with use."
+
+  - title: "Quick Check — Project vs. Global"
+    step: 6
+    accent: "#58a6ff"
+    blocks:
+      - type: quiz
+        question: "Where should you save a skill that only applies to one specific project?"
+        options:
+          - label: "~/.cursor/skills/<name>/SKILL.md"
+            value: "global"
+          - label: ".cursor/skills/<name>/SKILL.md in the project root"
+            value: "project"
+          - label: "package.json under a 'skills' key"
+            value: "package"
+          - label: "In the project's README.md"
+            value: "readme"
+        answer: "project"
+        explanation: "Project-scoped skills go in .cursor/skills/ (or .claude/skills/) at the project root. Global skills at ~/ apply everywhere."
+
+  - title: "Step 7 — Create a Project-Scoped Skill"
+    step: 7
+    accent: "#3fb950"
+    blocks:
+      - type: markdown
+        content: |
+          Create a second skill and save it to `.cursor/skills/<name>/SKILL.md` inside a specific project.
+          This skill should be relevant only to that repo (e.g., "run this project's deploy script").
+      - type: terminal
+        task: "Create a project-scoped skill. Save it to .cursor/skills/<name>/SKILL.md (or .claude/skills/) in a repo. Make it repo-specific (e.g., deploy, lint, or test conventions)."
+        validations:
+          - pattern: "\\.cursor/skills|\\.claude/skills"
+            label: "Project path used"
+        hints:
+          - "Project skills take precedence in that repo."
+          - "Use for: deploy scripts, project-specific lint rules, repo conventions."
+          - "Global for universal workflows; project for repo-specific ones."
+
+  - title: "Congratulations!"
+    step: 7
+    layout: hero
+    accent: "#c41e3a"
+    background: gradient
+    blocks:
+      - type: list
+        style: checklist
+        items:
+          - title: "Explored existing skills"
+            checked: true
+            description: "Frontmatter vs. body, trigger mechanism"
+          - title: "Wrote frontmatter"
+            checked: true
+            description: "Focused, action-oriented description"
+          - title: "Wrote instructions body"
+            checked: true
+            description: "Numbered steps, tool guidance, guard rails"
+          - title: "Added a worked example"
+            checked: true
+            description: "Few-shot prompting"
+          - title: "Installed and tested"
+            checked: true
+            description: "Verified activation"
+          - title: "Iterated and refined"
+            checked: true
+            description: "Improved based on feedback"
+          - title: "Created project-scoped skill"
+            checked: true
+            description: "Global vs. project scope"
+      - type: callout
+        style: tip
+        title: "Next Steps"
+        content: "Explore the prompt-engineering module for deeper instruction-writing techniques. Share your skills with the community!"

@@ -50,6 +50,21 @@ D) Whether the sauce has the right consistency
 
 ## Question 5
 
+<!-- VISUAL: matching -->
+
+Match each pizza style to its distinguishing characteristic:
+
+| Style | Characteristic |
+|-------|----------------|
+| Neapolitan | Thin center, puffy rim, leopard-spotted char, minimal toppings |
+| New York | Thin foldable slices, bread flour, low-moisture mozzarella |
+| Detroit | Thick rectangular pan, frico crust, sauce on top in stripes |
+
+<!-- ANSWER: Neapolitan→Thin center; New York→Foldable slices; Detroit→Frico crust -->
+<!-- EXPLANATION: Each style has distinct characteristics. Neapolitan is classic Italian with minimal toppings and very fast bake. New York is the familiar American slice. Detroit is the thick pan style with cheese-burned edges. -->
+
+## Question 6
+
 Which pizza style uses the highest hydration dough?
 
 A) Neapolitan (60-65%)
@@ -60,7 +75,7 @@ D) They all use the same hydration
 <!-- ANSWER: C -->
 <!-- EXPLANATION: Detroit-style uses high hydration (70%+) for its thick, airy, focaccia-like crumb. Neapolitan (A) uses moderate hydration for a soft but controlled dough. New York (B) is similar. They are NOT the same (D) — each style has distinct hydration targets. -->
 
-## Question 6
+## Question 7
 
 <!-- VISUAL: drag-order -->
 
@@ -74,3 +89,15 @@ E) Shape into balls and proof
 
 <!-- ANSWER: C, D, E, B, A -->
 <!-- EXPLANATION: The correct sequence: mix dough (C) → bulk ferment (D) → divide and ball (E) → preheat oven while dough proofs (B) → stretch and top just before baking (A). Preheating happens during the final proof so both are ready at the same time. -->
+
+## Question 8
+
+Why is raw (no-cook) tomato sauce preferred for pizza over cooked pasta sauce?
+
+A) It's faster to make
+B) The oven's intense heat concentrates flavor in minutes; pre-cooking would dull it
+C) Raw tomatoes have more vitamins
+D) Pasta sauce has too much garlic
+
+<!-- ANSWER: B -->
+<!-- EXPLANATION: Pizza bakes at high heat for a short time. The oven concentrates and caramelizes the fresh tomato flavor. Pre-cooking sauce for 30+ minutes would make it taste dull and overcooked by the time the pizza comes out. -->

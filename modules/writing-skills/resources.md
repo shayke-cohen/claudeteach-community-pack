@@ -2,14 +2,14 @@
 
 ## Official Docs
 
-- [Cursor Skills Documentation](https://docs.cursor.com/agent/skills) — How Cursor discovers and uses skills.
-- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code) — Claude Code agent capabilities and configuration.
-- [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering) — Foundational prompting techniques that apply to skill writing.
+- [Cursor Skills Documentation](https://docs.cursor.com/agent/skills) — Cursor. How Cursor discovers and uses skills, skill format, and directories. Essential reference.
+- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code) — Anthropic. Claude Code agent capabilities and configuration.
+- [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering) — Anthropic. Foundational prompting techniques that apply to skill writing.
 
 ## Videos
 
-- [Cursor — Agent Skills Overview](https://www.youtube.com/results?search_query=cursor+agent+skills) — How skills work in Cursor IDE.
-- [Claude Code — Extending with Skills](https://www.youtube.com/results?search_query=claude+code+skills+SKILL.md) — Creating custom skills for Claude Code.
+- [How To Use Cursor Agents For Beginners](https://www.youtube.com/watch?v=tm94DULupNc) — YouTube, ~15 min. Clear intro to Cursor agents and workflows.
+- [Claude Code Plugins: AI Extensions That Change Everything](https://www.youtube.com/watch?v=tnhdIjdI-ss) — YouTube. Claude Code plugins, skills, and MCP. Why extensions matter.
 
 ## Articles
 
@@ -23,10 +23,19 @@
 
 ## Related Concepts
 
-- [Few-Shot Prompting](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering#few-shot-prompting) — Why examples in skills work.
-- [Tool Use Documentation](https://docs.anthropic.com/en/docs/build-with-claude/tool-use) — Understanding the tools that skills orchestrate.
+- [Few-Shot Prompting](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering#few-shot-prompting) — Anthropic. Why examples in skills work.
+- [Tool Use Documentation](https://docs.anthropic.com/en/docs/build-with-claude/tool-use) — Anthropic. Understanding the tools that skills orchestrate.
 
 ## Books
 
 - **Prompt Engineering Guide** (various) — Covers patterns directly applicable to skill instructions.
-- **AI Engineering** by Chip Huyen — Production AI systems including agent design.
+- **AI Engineering** by Chip Huyen — O'Reilly. Production AI systems including agent design and extensibility.
+
+## Podcasts
+
+- **Practical AI** — Covers AI tooling and workflows, including agent extensibility.
+
+## Tools / Examples
+
+- [Cursor Docs — Skills](https://www.cursor.com/docs/context/skills) — Official Cursor skills context and usage.
+- [Claude Code Plugins](https://code.claude.com/docs/en/plugins) — Claude Code plugin system including skills.

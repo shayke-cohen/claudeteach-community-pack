@@ -1,5 +1,7 @@
 # MCP Servers — Extending AI Agents with the Model Context Protocol
 
+<!-- hint:slides topic="MCP architecture, configuring servers, building custom servers" slides="4" -->
+
 ## What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that lets AI agents connect to external tools and data sources. Instead of baking every capability into the AI model itself, MCP lets you plug in servers that provide tools, data, and prompts on demand.
@@ -8,7 +10,23 @@ Think of MCP like USB for AI: a standardized way to connect any tool to any AI h
 
 ## Architecture
 
-MCP has three roles:
+MCP has three roles: Host (the AI application), Client (built into the host, manages connections), and Server (exposes tools, resources, prompts).
+
+```mermaid
+flowchart TB
+    subgraph Host["Host (Claude Desktop, Cursor)"]
+        Client["MCP Client"]
+    end
+    Server["MCP Server"]
+    Tools["Tools"]
+    Resources["Resources"]
+    Prompts["Prompts"]
+
+    Host <-->|stdio/SSE| Server
+    Server --> Tools
+    Server --> Resources
+    Server --> Prompts
+```
 
 ```mermaid
 flowchart LR
@@ -17,7 +35,7 @@ flowchart LR
     Server1["MCP Server\n(filesystem)"]
     Server2["MCP Server\n(database)"]
     Server3["MCP Server\n(custom)"]
-    
+
     Host --- Client
     Client --- Server1
     Client --- Server2

@@ -1,0 +1,215 @@
+slug: notebooklm
+title: "Google NotebookLM — AI-Powered Research and Learning"
+
+objectives:
+  - "Create a notebook and upload diverse source types"
+  - "Ask grounded questions that cite specific sources"
+  - "Generate study guides, FAQs, and timelines"
+  - "Create and customize an Audio Overview"
+  - "Build a research notebook for a real project"
+
+sections:
+  - title: "Introduction"
+    scenes: [intro, what-is-notebooklm]
+
+  - title: "Before We Begin"
+    scenes: [before-grounding]
+
+  - title: "Create Your First Notebook"
+    scenes: [create-notebook, source-types]
+
+  - title: "Grounded Questions and Multiple Sources"
+    scenes: [grounded-questions, multiple-sources]
+
+  - title: "Study Materials and Audio Overview"
+    scenes: [study-materials, audio-overview]
+
+  - title: "Organize and Apply"
+    scenes: [notes, real-project]
+
+  - title: "Review and Next Steps"
+    scenes: [quiz-notebooklm, exercise-source-compare, game-sprint, recap]
+
+scenes:
+  - id: intro
+    type: intro
+    slides: [1, 2]
+    chat:
+      greeting: |
+        Welcome to Google NotebookLM! You're about to learn how to use AI that grounds
+        every answer in *your* sources — not general knowledge. Have you used any
+        AI research tools before? What would change if every answer came with
+        a clickable citation to the exact passage?
+    transition: reply
+
+  - id: what-is-notebooklm
+    type: concept
+    slides: [3]
+    chat:
+      question: |
+        Imagine you upload three research papers on a topic. How would you want
+        the AI to behave differently from a general chatbot that answers from
+        its training data? What problems does "grounding" solve?
+      checkpoint: |
+        Articulates that grounding reduces hallucination — the AI won't invent
+        facts. Every claim links to a specific source. Builds trust through
+        verifiability.
+      sources: ["content.md#what-is-notebooklm"]
+    transition: checkpoint
+
+  - id: before-grounding
+    type: concept
+    slides: [4]
+    chat:
+      question: |
+        Have you ever used an AI chatbot and wondered whether its answer was
+        accurate or made up? What would change if every answer came with a
+        clickable citation to the source?
+      checkpoint: |
+        Can articulate why grounding matters — reducing hallucination and
+        building trust. Understands that NotebookLM answers only from
+        uploaded sources.
+      sources: ["content.md#getting-started"]
+    transition: checkpoint
+
+  - id: create-notebook
+    type: concept
+    slides: [5]
+    chat:
+      question: |
+        NotebookLM generates a summary when you upload a source. How did it
+        decide what to summarize? What if you disagree with its emphasis?
+      checkpoint: |
+        Has created a notebook with one source. Understands the AI processes
+        the full content and surfaces what it considers the main points.
+        Knows they can refine with follow-up questions.
+      sources: ["content.md#uploading-sources"]
+    transition: checkpoint
+
+  - id: source-types
+    type: concept
+    slides: [6]
+    chat:
+      question: |
+        Which source type syncs in real time from Google Drive? Why might
+        you mix PDFs, URLs, and YouTube videos in one notebook?
+      checkpoint: |
+        Understands Google Docs linked from Drive stay in sync. Knows
+        heterogeneous sources create richer context for synthesis.
+      sources: ["content.md#uploading-sources"]
+    transition: checkpoint
+
+  - id: grounded-questions
+    type: concept
+    slides: [7]
+    chat:
+      question: |
+        You ask a question and the response has [1] and [3] as citations.
+        What do those numbers mean? Why is tracing citations back to the
+        source important compared to a regular chatbot?
+      checkpoint: |
+        Understands citation numbers reference specific sources. Has asked
+        questions and traced citations. Knows grounding reduces hallucination.
+      sources: ["content.md#asking-questions"]
+    transition: checkpoint
+
+  - id: multiple-sources
+    type: concept
+    slides: [8]
+    chat:
+      question: |
+        NotebookLM synthesized across multiple documents when you asked
+        "What themes appear across all my sources?" How is this different
+        from searching Google? What can it find that keyword search misses?
+      checkpoint: |
+        Sees cross-source synthesis. Understands NotebookLM finds conceptual
+        connections across heterogeneous document types, not just keyword matches.
+      sources: ["content.md#asking-questions"]
+    transition: checkpoint
+
+  - id: study-materials
+    type: concept
+    slides: [9]
+    chat:
+      question: |
+        The study guide is only as good as your sources. If a key concept
+        is missing from the generated guide, what would you do — edit the
+        guide or add a new source?
+      checkpoint: |
+        Has generated a study guide. Understands it reflects source quality.
+        Knows adding better sources is more effective than editing output.
+      sources: ["content.md#generating-study-materials"]
+    transition: checkpoint
+
+  - id: audio-overview
+    type: concept
+    slides: [10]
+    chat:
+      question: |
+        The two AI hosts have a natural conversation style. What did they
+        emphasize? Did they miss anything important? How would you change
+        the focus instruction to get a different result?
+      checkpoint: |
+        Has listened to an Audio Overview. Can evaluate its coverage.
+        Understands focus instructions steer the conversation's emphasis.
+      sources: ["content.md#audio-overview"]
+    transition: checkpoint
+
+  - id: notes
+    type: concept
+    slides: [11]
+    chat:
+      question: |
+        How could you use saved notes to build up a research document over
+        time? How is this workflow different from just copying text into
+        a Google Doc?
+      checkpoint: |
+        Has saved notes. Sees the notebook as an evolving research workspace —
+        notes stay in context with sources, building a curated view.
+      sources: ["content.md#organizing-notebooks"]
+    transition: checkpoint
+
+  - id: real-project
+    type: concept
+    slides: [12]
+    chat:
+      question: |
+        Having used NotebookLM for a real task, where does it save the most
+        time? Where does it still fall short compared to reading the
+        sources yourself?
+      checkpoint: |
+        Has completed a real-world use case. Can articulate NotebookLM's
+        value: speed of synthesis and cross-referencing, with the trade-off
+        of losing nuance from deep reading.
+      sources: ["content.md#effective-workflows"]
+    transition: checkpoint
+
+  - id: quiz-notebooklm
+    type: quiz
+    slides: [4]
+    questions: [1, 2, 3, 4, 5]
+    transition: completion
+
+  - id: exercise-source-compare
+    type: exercise
+    ref: "exercises.md#exercise-1"
+    slides: [8]
+    chat:
+      mode: coaching
+    transition: completion
+    optional: true
+
+  - id: game-sprint
+    type: game
+    ref: "game.yaml#speed-round"
+    transition: completion
+    optional: true
+
+  - id: recap
+    type: recap
+    slides: [13]
+    chat:
+      summary: true
+      resources: ["resources.md"]
+      quickRef: "quick-ref.md"
+    transition: end

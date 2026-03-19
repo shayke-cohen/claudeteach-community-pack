@@ -1,5 +1,15 @@
 # NotebookLM — Quick Reference
 
+## What Should I Create?
+
+| Need | Output | Use When |
+|------|--------|----------|
+| Exam prep or learning | Study guide | You want key concepts and review questions |
+| Quick answers for team | FAQ | You need Q&A format for onboarding or docs |
+| Chronological events | Timeline | Historical research, project retrospectives |
+| Executive summary | Briefing doc | Sharing with colleagues who lack time to read |
+| Commute / passive review | Audio Overview | Listen while walking, driving, or exercising |
+
 ## Supported Source Types
 
 | Type | How to Add | Limit |

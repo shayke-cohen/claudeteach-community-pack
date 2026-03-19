@@ -1,0 +1,294 @@
+title: "Preparing Pizza from Scratch"
+deckId: "preparing-pizza"
+mood: calm
+theme: botanical
+slides:
+  - title: "Welcome — Pizza from Scratch"
+    step: intro
+    layout: hero
+    accent: "#d4a574"
+    background: gradient
+    blocks:
+      - type: markdown
+        content: |
+          # Preparing Pizza from Scratch
+          Dough science, fermentation, sauce, and technique — from flour and water to a finished pie.
+      - type: video
+        url: "https://youtube.com/embed/RPYsEjBrMgk"
+        title: "3 Different Gluten Structure With 1 Pizza Dough — Vito Iacopelli"
+      - type: list
+        style: cards
+        items:
+          - icon: "🧮"
+            title: "Baker's Percentages"
+            description: "Scale recipes by weight"
+          - icon: "🫓"
+            title: "Dough Technique"
+            description: "Mix, knead, windowpane test"
+          - icon: "⏰"
+            title: "Fermentation"
+            description: "Room temp vs cold ferment"
+          - icon: "🍅"
+            title: "Sauce and Toppings"
+            description: "No-cook sauce, restraint"
+
+  - title: "Your Pizza Journey"
+    step: intro
+    accent: "#58a6ff"
+    blocks:
+      - type: markdown
+        content: |
+          ## Seven Steps to Great Pizza
+          From dough math to bake and evaluate. Patience and technique reward you.
+      - type: list
+        style: numbered
+        items:
+          - icon: "📐"
+            title: "The dough math"
+            description: "Baker's percentages for 2 pizzas"
+          - icon: "👐"
+            title: "Mix and knead"
+            description: "Windowpane test for gluten"
+          - icon: "❄️"
+            title: "Fermentation"
+            description: "Room temp or cold ferment"
+          - icon: "⚪"
+            title: "Shape dough balls"
+            description: "Tight balls, final proof"
+          - icon: "🍅"
+            title: "The sauce"
+            description: "No-cook, crushed tomatoes"
+          - icon: "🌀"
+            title: "Stretch and top"
+            description: "Restraint is key"
+          - icon: "🔥"
+            title: "Bake and evaluate"
+            description: "High heat, watch and learn"
+      - type: markdown
+        content: |
+          ## Seven Steps to Great Pizza
+          From dough math to bake and evaluate. Patience and technique reward you.
+      - type: callout
+        style: tip
+        title: "Have Your Ingredients Ready"
+        content: "Flour (bread or Tipo 00), water, salt, yeast, tomatoes, and a kitchen scale."
+
+  - title: "Before We Begin"
+    step: before
+    accent: "#a371f7"
+    blocks:
+      - type: quiz
+        question: "What often causes soggy, disappointing homemade pizza?"
+        options:
+          - label: "Too much yeast"
+            value: "yeast"
+          - label: "Oven not hot enough, or too many wet toppings"
+            value: "heat"
+          - label: "Using bread flour instead of all-purpose"
+            value: "flour"
+          - label: "Kneading too long"
+            value: "knead"
+        answer: "heat"
+        explanation: "Low oven heat and wet toppings trap steam. Pre-heat aggressively and keep toppings restrained."
+      - type: markdown
+        content: |
+          ## A Few Fundamentals
+          Hydration, fermentation, and heat make the difference between soggy and crispy.
+
+  - title: "Step 1: The Dough Math"
+    step: 1
+    accent: "#3fb950"
+    blocks:
+      - type: embed
+        url: "https://www.stadlermade.com/pizza-dough-calculator/"
+        title: "Pizza Dough Calculator"
+      - type: markdown
+        content: |
+          ## Baker's Percentages
+          Flour = 100%. Water 65%, salt 2.5%, yeast 0.5%. For 500g flour: 325g water, 12.5g salt, 2.5g yeast.
+      - type: callout
+        style: concept
+        title: "Why Percentages, Not Cups"
+        content: "Baker's percentages scale proportionally. Change flour and everything adjusts. Higher hydration (e.g., 70%) = softer dough, harder to handle."
+
+  - title: "Baker's Percentages Breakdown"
+    step: 1
+    accent: "#d29922"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            F["Flour\n100%"] --> Base
+            W["Water\n60-70%"] --> Base
+            S["Salt\n2-3%"] --> Base
+            Y["Yeast\n0.5-1%"] --> Base
+            Base["Dough"]
+      - type: quiz
+        question: "For 500g flour at 65% hydration, how much water?"
+        options:
+          - label: "250g"
+            value: "250"
+          - label: "325g"
+            value: "325"
+          - label: "400g"
+            value: "400"
+          - label: "165g"
+            value: "165"
+        answer: "325"
+        explanation: "65% of 500g = 325g. Hydration is always expressed relative to flour weight."
+
+  - title: "Step 2: Mix and Knead"
+    step: 2
+    accent: "#3fb950"
+    blocks:
+      - type: video
+        url: "https://youtube.com/embed/SDpCzJw2xm4"
+        title: "New York-style pizza at home — Adam Ragusea"
+      - type: markdown
+        content: |
+          ## Develop Gluten
+          Dissolve salt in water first — salt directly on yeast can kill it. Knead 8–10 minutes until smooth. Perform the windowpane test.
+      - type: callout
+        style: tip
+        title: "The Windowpane Test"
+        content: "Stretch a small piece thin. If it holds without tearing and shows light through, gluten is developed."
+
+  - title: "Step 3: Fermentation"
+    step: 3
+    accent: "#58a6ff"
+    blocks:
+      - type: mermaid
+        content: |
+          flowchart LR
+            A[Ingredients] --> B[Mix]
+            B --> C[Knead]
+            C --> D[Ferment]
+            D --> E[Shape Balls]
+            E --> F[Top]
+            F --> G[Bake]
+            G --> H[Evaluate]
+      - type: markdown
+        content: |
+          ## Room Temp vs Cold
+          Room temp: 2–4 hours, milder flavor. Cold ferment: 24–72 hours in the fridge — complex, tangy, the secret to great pizza.
+      - type: callout
+        style: concept
+        title: "Why Shops Ferment 2–3 Days"
+        content: "Long fermentation produces organic acids, alcohols, and better digestibility. Short ferment = neutral, bready taste."
+
+  - title: "Style Comparison"
+    step: 3
+    accent: "#a371f7"
+    blocks:
+      - type: markdown
+        content: |
+          ## Classic Styles
+          Each style has its own dough, hydration, and bake profile. Start with one and master it.
+      - type: mermaid
+        content: |
+          flowchart TD
+            subgraph Neapolitan["Neapolitan"]
+              N1["Thin center, puffy rim"]
+              N2["Tipo 00, 60-65% hydration"]
+              N3["900°F, 60-90 sec"]
+            end
+            subgraph NY["New York"]
+              NY1["Thin, foldable"]
+              NY2["Bread flour, 63-67%"]
+              NY3["550°F, 6-8 min"]
+            end
+            subgraph Detroit["Detroit"]
+              D1["Thick, rectangular"]
+              D2["High hydration, oiled pan"]
+              D3["500°F, 12-15 min"]
+            end
+
+  - title: "Step 4: Shape Dough Balls"
+    step: 4
+    accent: "#d4a574"
+    blocks:
+      - type: callout
+        style: concept
+        title: "Why Shape and Wait Again?"
+        content: "Final proof relaxes gluten (easier stretching) and generates last-round gas for the puffy rim."
+      - type: markdown
+        content: |
+          ## Tight Balls, Final Proof
+          Divide into equal pieces (~280g each for 12" pizzas). Shape into tight balls — pull surface taut, pinch seam at bottom. Proof 1–2 hours.
+
+  - title: "Step 5: The Sauce"
+    step: 5
+    accent: "#f85149"
+    blocks:
+      - type: markdown
+        content: |
+          ## No-Cook Is Best
+          Crush whole peeled tomatoes by hand. Add ½ teaspoon salt. That's it. The oven concentrates the flavor in minutes.
+      - type: callout
+        style: tip
+        title: "Why Raw Over Cooked?"
+        content: "Pasta sauce cooks 30+ minutes. Pizza sauce hits intense oven heat and concentrates quickly. Pre-cooking would make it dull."
+
+  - title: "Step 6: Stretch and Top"
+    step: 6
+    accent: "#3fb950"
+    blocks:
+      - type: video
+        url: "https://youtube.com/embed/4oseDv8oB5E"
+        title: "What type of flour makes the best Pizza? — Ethan Chlebowski"
+      - type: markdown
+        content: |
+          ## Less Is More
+          Flour with semolina. Press from center, leave a 1" rim. Stretch over knuckles. Sauce: 2–3 tablespoons. Cheese. One or two toppings.
+      - type: callout
+        style: warning
+        title: "Overloaded Pizza Fails"
+        content: "Too many toppings traps steam, prevents crisping, and dilutes each flavor. Restraint wins."
+
+  - title: "Step 7: Bake and Evaluate"
+    step: 7
+    accent: "#d4a574"
+    blocks:
+      - type: callout
+        style: tip
+        title: "Compare and Iterate"
+        content: "What's better than delivery? What would you change? Dough hydration, ferment time, oven technique — pizza-making is iterative."
+      - type: markdown
+        content: |
+          ## Launch and Watch
+          Preheat steel/stone 45–60 minutes at max temp. Launch the pizza. Home ovens: 6–10 minutes. Use broiler last 90 seconds if top isn't browning.
+
+  - title: "Congratulations!"
+    step: 7
+    layout: hero
+    accent: "#d4a574"
+    background: gradient
+    blocks:
+      - type: list
+        style: checklist
+        items:
+          - title: "Baker's percentages"
+            checked: true
+            description: "Scale dough by weight"
+          - title: "Mix and knead"
+            checked: true
+            description: "Windowpane test for gluten"
+          - title: "Fermentation strategy"
+            checked: true
+            description: "Room temp or cold"
+          - title: "Shape dough balls"
+            checked: true
+            description: "Final proof before stretch"
+          - title: "No-cook sauce"
+            checked: true
+            description: "Tomatoes and salt"
+          - title: "Stretch and top"
+            checked: true
+            description: "Restraint, high heat"
+          - title: "Bake and evaluate"
+            checked: true
+            description: "Iterate and improve"
+      - type: callout
+        style: tip
+        title: "Next Steps"
+        content: "Dive deeper with Serious Eats Pizza Lab or The Elements of Pizza by Ken Forkish. Join r/Pizza for technique tips."
